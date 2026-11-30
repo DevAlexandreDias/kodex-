@@ -213,6 +213,380 @@ h2{max-width:22ch}
 .vt-ev span{border:1px solid rgba(18,168,255,.45);border-radius:99px;padding:5px 12px;font-size:12.5px;color:#c7e6ff}
 .vt-more{margin-top:56px}.pj-ic{height:92px;display:grid;place-items:center}.pj-ic svg{width:44px;height:44px;stroke:var(--cy);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;opacity:.9}
 .vt-more h3{font-size:13px;color:var(--mu);font-weight:500;letter-spacing:.04em}
+
+/* ===== portfólio interativo: Explore os projetos ===== */
+@property --pa{syntax:'<color>';inherits:true;initial-value:#12a8ff}
+.sr{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+#showcase{max-width:1320px}
+.pf-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:18px 40px}
+.pf-key{list-style:none;padding:0;margin:0 0 8px;display:flex;flex-wrap:wrap;gap:8px 20px;font-size:13.5px;color:var(--mu)}
+.pf-key li{display:inline-flex;align-items:center;gap:8px}
+.sti{position:relative;display:inline-block;width:11px;height:11px;border-radius:50%;flex:none}
+.sti[data-s=real]{background:#4fd39b;box-shadow:0 0 10px rgba(79,211,155,.55)}
+.sti[data-s=dev]{border:1.5px solid #f4b740;background:linear-gradient(90deg,#f4b740 50%,transparent 50%)}
+.sti[data-s=concept]{border:1.5px dashed #a9b6ff}
+.pf{display:grid;grid-template-columns:minmax(232px,280px) minmax(0,1fr);gap:clamp(20px,3vw,40px);margin-top:clamp(28px,4vw,44px);align-items:start}
+.pf-index{position:sticky;top:96px}
+.pf-tabs{display:flex;flex-direction:column}
+.pf-tab{--pa:#12a8ff;position:relative;isolation:isolate;display:grid;gap:3px;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--ln);color:var(--mu);padding:15px 10px 15px 20px;cursor:pointer;font:inherit}
+.pf-tab:last-child{border-bottom:1px solid var(--ln)}
+.pf-tab::before{content:"";position:absolute;left:0;top:16px;bottom:16px;width:2px;border-radius:2px;background:var(--pa);box-shadow:0 0 16px var(--pa);transform:scaleY(0);transform-origin:50% 0;transition:transform .5s cubic-bezier(.16,1,.3,1)}
+.pf-tab::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(120% 90% at 0% 50%,rgba(255,255,255,.05),transparent 70%);background:radial-gradient(120% 90% at 0% 50%,color-mix(in srgb,var(--pa) 15%,transparent),transparent 70%);opacity:0;transition:opacity .45s}
+.pf-tab:hover::after,.pf-tab[aria-selected=true]::after{opacity:1}
+.pf-tab[aria-selected=true]::before{transform:none}
+.pf-tab:focus-visible{outline-offset:-2px}
+.pf-tn{font-family:'Instrument Serif',Georgia,serif;font-size:1.7rem;line-height:1.05;color:#d4d4d8;transition:color .3s,transform .45s cubic-bezier(.16,1,.3,1)}
+.pf-tab:hover .pf-tn{color:#fff;transform:translateX(5px)}
+.pf-tab[aria-selected=true] .pf-tn{color:#fff}
+.pf-tk{font-size:13.5px;line-height:1.4}
+.pf-ts{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;color:#c4c4cc;margin-top:5px}
+.pf-tab.sm{padding-top:11px;padding-bottom:11px}
+.pf-tab.sm .pf-tn{font-size:1.3rem}
+.pf-tab.sm .pf-tk{display:none}
+.pf-sep{font-size:13px;color:var(--mu);padding:26px 0 8px}
+.pf-gh{margin-top:22px;font-size:14px}
+.pf-gh a{color:#d4d4d8;border-bottom:1px solid var(--ln);padding-bottom:2px;transition:color .25s,border-color .25s}
+.pf-gh a:hover{color:#fff;border-color:var(--cy)}
+.pf-panel{--pa:#12a8ff;position:relative;border:1px solid var(--ln);border-radius:26px;background:#08080b;overflow:hidden;overflow:clip;box-shadow:0 50px 100px -60px var(--pa);transition:--pa .9s ease}
+.pf-bar{display:flex;align-items:center;gap:12px;padding:10px 12px 10px 18px;border-bottom:1px solid var(--ln);min-height:58px}
+.pf-bar>b{width:10px;height:10px;border-radius:50%;background:#2a2a30;flex:none}
+.pf-url{flex:1;min-width:0;display:flex;align-items:center;justify-content:center;gap:7px;max-width:460px;margin:0 auto;background:var(--bg2);border:1px solid rgba(255,255,255,.05);border-radius:10px;padding:7px 12px;font-size:13px;color:var(--mu);white-space:nowrap}
+.pf-url span{overflow:hidden;text-overflow:ellipsis}
+.pf-url svg{width:13px;height:13px;flex:none;stroke:currentColor;fill:none;stroke-width:2}
+.pf-tools{display:flex;gap:8px;flex:none;min-width:0}
+.pf-tools:empty{display:none}
+.seg{display:inline-flex;border:1px solid var(--ln);border-radius:99px;padding:3px;background:rgba(255,255,255,.04)}
+.seg button{border:0;background:none;color:#c4c4cc;padding:6px 14px;border-radius:99px;font:500 13px Inter,sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:7px;min-height:34px;transition:background .25s,color .25s}
+.seg button:hover{color:#fff}
+.seg button[aria-pressed=true]{background:#fff;color:#08080b}
+.seg button:disabled{opacity:.4;cursor:not-allowed}
+.seg svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.pf-stage{position:relative;height:clamp(560px,68vh,640px);overflow:hidden;overflow:clip;isolation:isolate;background:#07070a;container-type:inline-size}
+.pf-stage::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:radial-gradient(55% 60% at 78% 6%,rgba(18,168,255,.2),transparent 72%);background:radial-gradient(55% 60% at 78% 6%,color-mix(in srgb,var(--pa) 30%,transparent),transparent 72%),radial-gradient(45% 50% at 8% 100%,color-mix(in srgb,var(--pa) 14%,transparent),transparent 70%)}
+.pf-stage::after{content:"";position:absolute;inset:0;z-index:5;pointer-events:none;background:radial-gradient(340px circle at var(--mx,50%) var(--my,30%),rgba(255,255,255,.075),transparent 65%);opacity:var(--lo,0);transition:opacity .5s}
+.pf-beam{position:absolute;inset:0;z-index:6;pointer-events:none;opacity:0;background:linear-gradient(105deg,transparent 34%,rgba(255,255,255,.08) 50%,transparent 66%);background:linear-gradient(105deg,transparent 34%,color-mix(in srgb,var(--pa) 30%,transparent) 47%,rgba(255,255,255,.12) 50%,color-mix(in srgb,var(--pa) 30%,transparent) 53%,transparent 66%)}
+.pf-scene{position:absolute;inset:0;z-index:1}
+.pd{transform:translate3d(calc(var(--px,0)*var(--d,10)*1px),calc(var(--py,0)*var(--d,10)*1px),0);transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.pf-info{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:22px 44px;padding:26px 26px 28px;border-top:1px solid var(--ln)}
+.pf-info h3{font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:clamp(2rem,3.6vw,2.8rem);line-height:1.02;letter-spacing:-.01em}
+.pf-meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:12px;font-size:14px;color:var(--mu)}
+.pf-pill{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--ln);border-radius:99px;padding:4px 12px 4px 10px;color:#e4e4e7;font-size:13px}
+.pf-info .d{color:#b3b3bd;margin-top:14px;max-width:62ch}
+.pf-note{margin-top:16px;padding:6px 0 6px 14px;border-left:2px solid var(--pa);font-size:14.5px;line-height:1.6;color:#c9c9d1;max-width:62ch}
+.pf-acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.pf-acts .btn{display:inline-flex;align-items:center;gap:8px}
+.pf-acts svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none;transition:transform .3s}
+.pf-acts a:hover svg{transform:translate(2px,-2px)}
+.pf-upd{font-size:13px;color:var(--mu);margin-top:14px}
+.pf-next{display:block;margin-top:18px;background:none;border:0;padding:6px 0;color:var(--mu);font:inherit;font-size:14px;cursor:pointer;text-align:left}
+.pf-next b{color:#fff;font-weight:500;border-bottom:1px solid var(--pa)}
+.pf-next:hover b{color:var(--pa)}
+@media(max-width:900px){
+.pf-gh{display:none}
+.pf{grid-template-columns:minmax(0,1fr)}
+.pf-index{min-width:0;position:relative;top:0;margin:0 calc(-1*var(--gx))}
+.pf-tabs{flex-direction:row;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;padding:4px var(--gx) 10px;scroll-padding-inline:var(--gx);scrollbar-width:none;overscroll-behavior-x:contain}
+.pf-tabs::-webkit-scrollbar{display:none}
+.pf-tab,.pf-tab:last-child,.pf-tab.sm{flex:none;width:auto;min-width:164px;max-width:230px;scroll-snap-align:start;border:1px solid var(--ln);border-radius:16px;padding:12px 16px;background:var(--bg2)}
+.pf-tab::before{left:16px;right:16px;top:auto;bottom:-1px;width:auto;height:2px;transform:scaleX(0);transform-origin:0 50%}
+.pf-tab[aria-selected=true]{border-color:rgba(255,255,255,.28)}
+.pf-tab .pf-tk{display:none}
+.pf-tn,.pf-tab.sm .pf-tn{font-size:1.3rem}
+.pf-tab:hover .pf-tn{transform:none}
+.pf-sep{display:none}
+.pf-panel{border-radius:22px}
+}
+@media(max-width:800px){.pf-info{grid-template-columns:1fr;padding:22px 18px 24px}}
+@media(max-width:480px){.pf-tools .seg span{display:none}}
+@media(max-width:600px){.pf-bar>b{display:none}.pf-bar{padding-left:12px}.pf-url{justify-content:flex-start}.pf-stage{height:600px}}
+
+/* cena: Gabrielly Joias */
+.gj{position:absolute;inset:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;gap:18px 34px;padding:24px 30px 20px;color:#f6f2eb;background:radial-gradient(55% 65% at 28% 38%,rgba(197,164,119,.2),transparent 70%),linear-gradient(#141210,#0d0c0b)}
+.gj-show{position:relative;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}
+.gj-case{position:relative;flex:1;min-height:0;max-height:400px;aspect-ratio:4/5;border-radius:999px 999px 22px 22px;overflow:hidden;background:#1b1916;box-shadow:0 0 0 1px rgba(197,164,119,.4),0 0 0 7px rgba(197,164,119,.06),0 34px 80px -34px rgba(197,164,119,.55)}
+.gj-media{position:absolute;inset:0;touch-action:pan-y}
+.gj-media.ld::before{content:"";position:absolute;inset:0;background:linear-gradient(100deg,#1b1916 30%,#2a2520 50%,#1b1916 70%) 0 0/300% 100%;animation:gjsk 1.4s linear infinite}
+@keyframes gjsk{to{background-position:-150% 0}}
+.gj-media.err::after{content:attr(data-err);position:absolute;inset:0;display:grid;place-items:center;padding:20px;text-align:center;font-size:13px;color:#a8a29a}
+.gj-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .55s cubic-bezier(.2,.8,.2,1)}
+.gj-case.zoom .gj-img{transform:scale(2.1)}
+.gj-case.zoom .gj-media{cursor:zoom-out;touch-action:none}
+.gj-case.hz .gj-media{cursor:zoom-in}
+.gj-cv{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}
+.gj-demo{position:absolute;left:50%;bottom:12px;translate:-50% 0;margin:0;white-space:nowrap;font-size:11.5px;color:#d9d5cf;background:rgba(17,16,15,.72);backdrop-filter:blur(6px);border-radius:99px;padding:4px 10px;pointer-events:none}
+.gj-tools{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.gj .seg{border-color:rgba(197,164,119,.35)}
+.gj .seg button[aria-pressed=true]{background:#c5a477;color:#11100f}
+.gj-ic{display:inline-flex;align-items:center;gap:7px;border:1px solid rgba(197,164,119,.35);background:rgba(255,255,255,.03);color:#f6f2eb;border-radius:99px;padding:6px 14px;min-height:40px;font:500 13px Inter,sans-serif;cursor:pointer;transition:background .25s,border-color .25s}
+.gj-ic:hover{border-color:#c5a477;background:rgba(197,164,119,.12)}
+.gj-ic[aria-pressed=true]{background:#c5a477;color:#11100f;border-color:#c5a477}
+.gj-ic svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.gj-hint{font-size:12.5px;color:#a8a29a;align-self:center}
+.gj-copy{align-self:center;min-width:0;max-width:440px}
+.gj-cat{font-size:13.5px;color:#c5a477}
+.gj-name{font-family:'Instrument Serif',Georgia,serif;font-size:clamp(2rem,5cqw,3.1rem);line-height:1;margin:6px 0 8px}
+.gj-code{font-size:13px;color:#a8a29a}
+.gj-desc{color:#d9d5cf;font-size:15px;line-height:1.6;margin-top:12px}
+.gj-fin{border:0;padding:0;margin:16px 0 0;display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.gj-fin legend{float:left;width:100%;font-size:13.5px;color:#a8a29a;margin-bottom:8px}
+.gj-fin legend b{color:#f6f2eb;font-weight:500}
+.gj-sw{position:relative;width:32px;height:32px;border-radius:50%;cursor:pointer;background:radial-gradient(circle at 35% 30%,#fff8,transparent 45%),var(--c);box-shadow:0 0 0 1px rgba(255,255,255,.18);transition:box-shadow .25s,transform .25s}
+.gj-sw:hover{transform:scale(1.08)}
+.gj-sw input{position:absolute;inset:0;margin:0;opacity:0;cursor:pointer}
+.gj-sw:has(input:checked){box-shadow:0 0 0 2px #11100f,0 0 0 4px var(--c)}
+.gj-sw:has(input:focus-visible){outline:2px solid #fff;outline-offset:4px}
+.gj-acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.gj-b{display:inline-flex;align-items:center;gap:8px;border-radius:99px;padding:11px 18px;min-height:44px;font:600 14px Inter,sans-serif;cursor:pointer;transition:transform .2s,background .25s,filter .25s}
+.gj-b:active{transform:scale(.97)}
+.gj-b svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.gj-b.p{background:#c5a477;color:#11100f;border:0}
+.gj-b.p:hover{filter:brightness(1.1)}
+.gj-b.s{background:none;border:1px solid rgba(197,164,119,.6);color:#f6f2eb}
+.gj-b.s:hover{background:rgba(197,164,119,.12)}
+.gj-wn{font-size:12.5px;line-height:1.5;color:#a8a29a;margin-top:10px;max-width:44ch}
+.gj-tray{grid-column:1/-1;display:flex;gap:12px;justify-content:center;padding:12px 14px;border-radius:24px;background:linear-gradient(#1d1916,#15120f);box-shadow:inset 0 2px 12px rgba(0,0,0,.7),inset 0 0 0 1px rgba(197,164,119,.16);overflow-x:auto;scrollbar-width:none}
+.gj-tray::-webkit-scrollbar{display:none}
+.gj-slot{flex:none;width:64px;height:64px;border-radius:50%;padding:0;border:0;background:#0d0c0b;box-shadow:inset 0 3px 8px rgba(0,0,0,.85);cursor:pointer;transition:transform .4s cubic-bezier(.2,.8,.2,1),box-shadow .3s}
+.gj-slot img{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover;opacity:.72;transition:opacity .3s}
+.gj-slot:hover{transform:translateY(-3px)}.gj-slot:hover img{opacity:1}
+.gj-slot[aria-pressed=true]{transform:translateY(-5px);box-shadow:0 0 0 2px #c5a477,0 14px 26px -10px rgba(197,164,119,.7)}
+.gj-slot[aria-pressed=true] img{opacity:1}
+.gj-slot:focus-visible{outline:2px solid #fff;outline-offset:4px}
+.gj-det{position:absolute;top:0;right:0;bottom:0;z-index:4;width:min(380px,100%);background:rgba(17,16,15,.97);border-left:1px solid rgba(197,164,119,.25);padding:26px 26px 22px;overflow:auto;transform:translateX(102%);visibility:hidden;transition:transform .5s cubic-bezier(.16,1,.3,1),visibility 0s .5s}
+.gj-det.open{transform:none;visibility:visible;transition:transform .5s cubic-bezier(.16,1,.3,1)}
+.gj-det .gj-dt{font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:2rem;line-height:1.05;margin:6px 0 14px}
+.gj-det ul{padding-left:18px;color:#d9d5cf;font-size:15px;display:grid;gap:6px}
+.gj-det p{font-size:14px;color:#a8a29a;margin-top:14px}
+.gj-det a{color:#e9d3b0;text-decoration:underline;text-underline-offset:3px}
+.gj-x{float:right;width:40px;height:40px;border-radius:50%;border:1px solid rgba(197,164,119,.4);background:none;color:#f6f2eb;font-size:20px;line-height:1;cursor:pointer}
+.gj-x:hover{background:rgba(197,164,119,.15)}
+@container (max-width:700px){
+.gj{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto auto;gap:12px;padding:14px 14px 12px}
+.gj-show{flex-direction:row;align-items:stretch;gap:10px}
+.gj-case{max-height:none;flex:0 1 auto;height:100%;max-width:calc(100% - 56px);border-radius:999px 999px 16px 16px}
+.gj-tools{flex-direction:column;justify-content:flex-end;gap:6px}
+.gj-tools .seg{flex-direction:column;border-radius:20px}
+.gj-ic span,.gj-hint{display:none}
+.gj-ic{padding:0;width:44px;height:44px;justify-content:center}
+.gj-name{font-size:1.75rem;margin:2px 0 4px}
+.gj-desc,.gj-wn{display:none}
+.gj-fin{margin-top:8px}.gj-fin legend{margin-bottom:6px}
+.gj-acts{margin-top:12px;gap:8px}.gj-b{padding:10px 14px;font-size:13.5px}
+.gj-tray{justify-content:flex-start;gap:9px;padding:9px 10px;border-radius:18px}
+.gj-slot{width:50px;height:50px}
+}
+
+/* cena: UTI do Notebook (prévia inspirada no site real) */
+.ut{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:22px 22px 18px;background:radial-gradient(45% 55% at 88% 96%,rgba(184,9,8,.42),transparent 70%),radial-gradient(40% 40% at 10% 0%,rgba(184,9,8,.14),transparent 70%),#0b0a09}
+.ut-dev{position:relative;flex:1;min-height:0;width:min(100%,900px);max-height:500px;border-radius:14px;padding:30px 8px 8px;background:#211e1b;box-shadow:0 0 0 1px rgba(255,255,255,.08),0 40px 80px -34px #000;transition:width .65s cubic-bezier(.16,1,.3,1),max-height .65s cubic-bezier(.16,1,.3,1),border-radius .65s,padding .65s}
+.ut-dev::before{content:"";position:absolute;top:11px;left:14px;width:8px;height:8px;border-radius:50%;background:#4a4440;box-shadow:14px 0 #4a4440,28px 0 #4a4440;transition:opacity .3s}
+.ut-dev.m{width:236px;max-height:500px;border-radius:40px;padding:10px}
+.ut-dev.m::before{opacity:0}
+.ut-vp{position:relative;width:100%;height:100%;overflow:hidden;overflow:clip;border-radius:6px;background:#F3F4F6;transition:border-radius .65s}
+.ut-dev.m .ut-vp{border-radius:31px}
+.us{position:absolute;top:0;left:0;width:1180px;height:calc(var(--h,700)*1px);transform:scale(var(--k,.7));transform-origin:0 0;display:flex;flex-direction:column;font:400 15px/1.5 Inter,system-ui,sans-serif;color:#0E0C0A;background:#F3F4F6;text-align:left}
+.us.m{width:390px}
+.us :where(button){font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:inherit}
+.us-demo{background:#B80908;color:#fff;font-weight:600;font-size:13px;text-align:center;padding:7px 16px;flex:none}
+.us-hdr{display:flex;align-items:center;gap:22px;height:76px;padding:0 36px;background:#0E0C0A;color:#fff;flex:none}
+.us-logo{display:block;height:46px;width:auto;fill:currentColor}
+.us-srch{flex:1;max-width:440px;display:flex;align-items:center;gap:10px;height:46px;padding:0 18px;border-radius:99px;background:#fff;color:#6b6762;font-size:15px;white-space:nowrap;overflow:hidden}
+.us svg{flex:none}
+.us-srch svg,.us-pill svg,.us-bn svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.us-nav{display:flex;align-items:center;gap:6px;margin-left:auto}
+.us-nav>span,.us-nav>button{padding:10px 12px;border-radius:99px;font-weight:700;font-size:15px}
+.us-nav>button:hover{background:#1E1A17}
+.us-nav .us-pill{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 16px;border-radius:99px;font-weight:700}
+.us-wa{background:#B80908}
+.us-cart{border:1.5px solid #6F6A64}
+.us-bdg{min-width:22px;height:22px;border-radius:11px;background:#B80908;color:#fff;font-size:12px;font-weight:700;display:inline-grid;place-items:center;padding:0 6px;line-height:1}
+.us-bdg[data-n="0"]{background:#4B4743}
+.us-bdg.bump{animation:usb .4s ease-out}
+@keyframes usb{40%{transform:scale(1.35)}}
+.us-scr{position:relative;flex:1;min-height:0;overflow:hidden}
+.us-pg{position:absolute;inset:0;overflow:auto;scrollbar-width:none}
+.us-pg::-webkit-scrollbar{display:none}
+.us-hero{position:relative;min-height:100%;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:30px;padding:40px 60px;background:#0E0C0A;color:#fff;overflow:hidden}
+.us-hero::after{content:"";position:absolute;right:-70px;bottom:-60px;width:320px;height:320px;border-radius:50%;background:#B80908;box-shadow:0 0 0 14px #0E0C0A,0 0 0 16px #2A2522}
+.us-hc,.us-ecg{position:relative;z-index:1}
+.us .h{font-weight:800;letter-spacing:-.02em;margin:0}
+.us-hero .h{font-size:50px;line-height:1.07}
+.us-hero p{color:#F1EEEB;font-size:18px;margin-top:18px;max-width:46ch}
+.us-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.us-btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:99px;font-weight:700;border:2px solid transparent}
+.us-btn.r{background:#B80908;color:#fff}
+.us-btn.r:hover{background:#8E0706}
+.us-btn.o{border-color:#fff;color:#fff}
+.us-ecg{width:100%;height:auto;overflow:visible}
+.us-ecg .glass{fill:#B80908;opacity:0}
+.us-ecg .deck{fill:#4B4743}
+.us-ecg .trace{fill:none;stroke:#D40000;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1}
+.us-ecg .alive{fill:none;stroke:#fff;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1}
+.us-ecg.go .trace{animation:usd 2.2s cubic-bezier(.45,.05,.3,1) .2s forwards}
+.us-ecg.go .glass{animation:uso .5s ease-out 2.1s forwards}
+.us-ecg.go .alive{animation:usd .9s ease-out 2.45s forwards}
+@keyframes usd{to{stroke-dashoffset:0}}
+@keyframes uso{to{opacity:.95}}
+.us-cat{padding:30px 44px 40px}
+.us-sh{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.us-sh .h{font-size:32px}
+.us-n{color:#4B4743;font-size:15px}
+.us-chips{display:flex;gap:8px;margin:18px 0 22px;overflow-x:auto;scrollbar-width:none}
+.us-chip{flex:none;border:1.5px solid #D8D9DD;background:#fff;border-radius:99px;padding:9px 16px;font-weight:700;font-size:14px;transition:background .2s,color .2s}
+.us-chip[aria-pressed=true]{background:#0E0C0A;border-color:#0E0C0A;color:#fff}
+.us-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.us-card{display:flex;flex-direction:column;gap:6px;background:#fff;border-radius:16px;padding:12px 12px 16px;box-shadow:0 1px 2px rgba(14,12,10,.08),0 10px 26px -14px rgba(14,12,10,.5);transition:transform .25s,box-shadow .25s}
+.us-card:hover{transform:translateY(-3px);box-shadow:0 2px 4px rgba(14,12,10,.1),0 24px 46px -20px rgba(14,12,10,.6)}
+.us-il{display:block;border-radius:10px;background:#E6E7EA;aspect-ratio:200/140}
+.us-il svg{display:block;width:100%;height:100%}
+.us-cond{align-self:flex-start;font-size:12px;font-weight:700;border-radius:6px;padding:2px 8px;background:#FBE8E7;color:#8E0706;margin-top:4px}
+.us-card b{font-size:16px;line-height:1.3}
+.us-sp{font-size:13px;color:#4B4743;line-height:1.4}
+.us-more{font-size:13.5px;font-weight:700;color:#B80908;margin-top:2px}
+.us-prod{display:grid;grid-template-columns:1fr 1fr;gap:34px;padding:30px 44px 40px;align-items:start}
+.us-pil{border-radius:18px;background:#E6E7EA;padding:24px}
+.us-pil svg{display:block;width:100%;height:auto}
+.us-back{font-weight:700;color:#B80908;font-size:14px;margin-bottom:10px}
+.us-prod .h{font-size:32px;line-height:1.15;margin:8px 0 10px}
+.us-specs{margin:0;padding-left:18px;color:#4B4743;font-size:15px}
+.us-laudo{margin-top:18px;background:#fff;border-radius:16px;padding:16px 18px;box-shadow:0 1px 2px rgba(14,12,10,.08)}
+.us-laudo>b{font-size:16px}
+.us-bar{display:grid;grid-template-columns:1fr auto;gap:2px 12px;margin-top:12px;font-size:14px}
+.us-bar i{grid-column:1/-1;display:block;height:8px;border-radius:4px;background:#E8E9EC;overflow:hidden}
+.us-bar i::before{content:"";display:block;height:100%;width:var(--v);border-radius:4px;background:#1B7A48;animation:usbar 1.1s cubic-bezier(.16,1,.3,1) .2s backwards}
+@keyframes usbar{from{width:0}}
+.us-chk{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:6px;font-size:14px}
+.us-chk li{display:flex;align-items:center;gap:8px}
+.us-chk li::before{content:"✓";display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#DDEDE3;color:#1B7A48;font-weight:800;font-size:12px}
+.us-chk em{margin-left:auto;font-style:normal;color:#1B7A48;font-weight:700;font-size:13px}
+.us-add{margin-top:16px;width:100%}
+.us-toast{position:absolute;right:36px;top:118px;background:#0E0C0A;color:#fff;font-weight:700;padding:12px 20px;border-radius:99px;font-size:15px;box-shadow:0 14px 30px -12px #000;opacity:0;transform:translateY(10px);transition:opacity .3s,transform .3s;pointer-events:none;z-index:3}
+.us-toast.on{opacity:1;transform:none}
+.us-bnav{display:none}
+.us.m .us-toast{right:16px;top:150px}
+.us.m .us-demo{font-size:12px;padding:6px 10px}
+.us.m .us-hdr{height:auto;flex-wrap:wrap;gap:10px;padding:12px 16px 14px}
+.us.m .us-logo{height:36px}
+.us.m .us-nav{margin-left:auto}
+.us.m .us-nav>span:not(.us-cart),.us.m .us-nav>button{display:none}
+.us.m .us-cart .us-cl{display:none}
+.us.m .us-cart{min-height:42px;padding:0 12px}
+.us.m .us-srch{order:3;flex-basis:100%;max-width:none;height:44px;font-size:14px}
+.us.m .us-hero{grid-template-columns:1fr;align-content:start;gap:18px;padding:28px 20px 40px}
+.us.m .us-hero .h{font-size:31px}
+.us.m .us-hero p{font-size:15.5px;margin-top:12px}
+.us.m .us-hero::after{width:200px;height:200px;right:-60px;bottom:-50px}
+.us.m .us-cat{padding:20px 16px 28px}
+.us.m .us-sh .h{font-size:24px}
+.us.m .us-grid{grid-template-columns:1fr 1fr;gap:10px}
+.us.m .us-card b{font-size:14px}
+.us.m .us-sp{display:none}
+.us.m .us-prod{grid-template-columns:1fr;gap:16px;padding:18px 16px 28px}
+.us.m .us-prod .h{font-size:24px}
+.us.m .us-bnav{display:grid;grid-template-columns:repeat(4,1fr);flex:none;background:#fff;border-top:1px solid #D8D9DD}
+.us-bn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:62px;font-size:12px;font-weight:700;color:#0E0C0A}
+.us-bn[aria-current=page]{color:#B80908}
+.ut-steps{flex:none}
+.ut .seg{border-color:rgba(255,255,255,.14);background:rgba(14,12,10,.7);backdrop-filter:blur(8px)}
+@container (max-width:560px){.ut{padding:14px 12px}.ut-dev{max-height:none}.ut-dev.m{width:min(236px,70%)}.ut-steps button{padding:6px 10px;font-size:12.5px}}
+
+@media(prefers-reduced-motion:reduce){.us-ecg .trace,.us-ecg .alive{stroke-dashoffset:0}.us-ecg .glass{opacity:.95}}
+
+/* cena: Feira do Dia (telas reais) */
+.fd{position:absolute;inset:0;display:flex;flex-direction:column;background:radial-gradient(60% 70% at 80% 0%,rgba(255,196,46,.16),transparent 70%),radial-gradient(50% 60% at 0% 100%,rgba(29,122,62,.22),transparent 70%),#080a0c}
+.fd .vt-tabs{margin:14px 0 0;padding:4px 16px 8px;flex:none}
+.fd .vt-tabs button{padding:9px 16px;font-size:14px}
+.fd .vt-tabs button[aria-selected=true]{border-color:#ffc42e;background:rgba(255,196,46,.1);box-shadow:0 0 18px rgba(255,196,46,.22)}
+.fd .vt-stage{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;background:linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px) 0 0/28px 28px,linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px) 0 0/28px 28px}
+.fd .vt-strip{padding:16px max(24px,calc(50% - 95px))}
+.fd .vt-ph{width:190px}
+.fd .vt-ph .dev{box-shadow:0 0 0 1px rgba(255,255,255,.1),0 30px 60px -25px rgba(255,196,46,.3)}
+.fd .vt-strip:focus-visible{outline-color:#ffc42e}
+.fd .vt-nav:hover{border-color:#ffc42e}
+.fd-cap{flex:none;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 20px;padding:10px 20px 16px;border-top:1px solid var(--ln)}
+.fd-cap p{margin:0;font-size:14.5px;color:#d4d4d8}
+.fd-cap .vt-count{font-size:12.5px}
+@container (max-width:600px){.fd .vt-ph{width:168px}.fd .vt-strip{padding:14px max(18px,calc(50% - 84px))}.fd-cap{padding:8px 14px 12px}.fd-cap p{font-size:13.5px}}
+
+/* cena: Ímpeto (renders reais das embalagens) */
+.im{position:absolute;inset:0;overflow:hidden;color:#eeefea;background:radial-gradient(60% 60% at 50% 42%,#3a57ee,#1f3bd1 58%,#142a9e)}
+.im-demo{position:absolute;top:0;left:0;right:0;z-index:3;margin:0;background:#1b1d21;color:#eeefea;font-size:12.5px;text-align:center;padding:6px 12px}
+.im-word{position:absolute;left:0;right:0;top:46%;translate:0 -50%;margin:0;text-align:center;font-weight:800;font-size:clamp(4.5rem,19.5cqw,13rem);letter-spacing:-.05em;line-height:.8;color:#e4e6f3;white-space:nowrap;pointer-events:none;user-select:none}
+.im-jar{position:absolute;left:50%;top:44%;width:min(40cqw,330px);aspect-ratio:1;translate:-50% -50%;cursor:grab;touch-action:pan-y;z-index:1}
+.im-jar.drag{cursor:grabbing}
+.im-jar img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .28s;filter:drop-shadow(0 30px 30px rgba(8,16,70,.55));user-select:none;-webkit-user-drag:none;pointer-events:none}
+.im-jar img.on{opacity:1}
+.im-copy{position:absolute;left:28px;bottom:24px;z-index:2;max-width:min(42%,420px)}
+.im-copy p{margin:0;font-weight:800;font-size:clamp(1.7rem,4.4cqw,2.8rem);line-height:1;letter-spacing:-.02em}
+.im-copy small{display:block;margin-top:10px;font-size:14px;line-height:1.5;color:#dfe4fb;max-width:34ch}
+.im-ctl{position:absolute;right:24px;bottom:24px;z-index:2;width:min(300px,44%);display:grid;gap:12px;padding-top:12px;border-top:1px solid rgba(238,239,234,.3)}
+.im-ctl .seg{border-color:rgba(238,239,234,.3);background:rgba(20,42,158,.5);justify-self:start}
+.im-ctl .seg button{color:#eeefea}
+.im-ctl .seg button[aria-pressed=true]{background:#eeefea;color:#1b1d21}
+.im-h{margin:0;font-size:12.5px;color:#dfe4fb}
+.im-row{display:flex;align-items:center;gap:10px;font-size:13.5px;color:#dfe4fb}
+.im-sw{width:30px;height:30px;border-radius:50%;border:2px solid rgba(238,239,234,.4);background:var(--c);cursor:pointer;padding:0;transition:transform .2s,border-color .2s}
+.im-sw:hover{transform:scale(1.1)}
+.im-sw[aria-pressed=true]{border-color:#eeefea;box-shadow:0 0 0 2px #1f3bd1,0 0 0 4px #eeefea}
+.im-rot{width:40px;height:40px;border-radius:50%;border:1px solid rgba(238,239,234,.5);background:none;color:#eeefea;cursor:pointer;display:grid;place-items:center}
+.im-rot:hover{background:rgba(238,239,234,.14)}
+.im-rot svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round}
+@container (max-width:640px){.im-demo{font-size:11.5px;padding:5px 10px}.im-word{top:37%;font-size:18cqw}.im-jar{top:44%;width:min(60cqw,280px)}.im-copy{left:16px;right:16px;bottom:auto;top:62px;max-width:none}.im-copy small{display:none}.im-h{display:none}.im-copy p{font-size:1.5rem}.im-ctl{left:16px;right:16px;bottom:14px;width:auto;gap:8px}}
+
+/* cena: ViaLume */
+.vl{position:absolute;inset:18px;border-radius:16px;overflow:hidden;display:flex;flex-direction:column;background:#f8f5f0;color:#44342f;box-shadow:0 30px 70px -30px rgba(215,184,168,.45)}
+.vl-hdr{display:flex;align-items:center;gap:18px;padding:14px 24px;border-bottom:1px solid #e9ded3;flex:none}
+.vl-logo{font-family:'Instrument Serif',Georgia,serif;font-size:1.55rem;line-height:1;margin-right:auto}
+.vl-nav{display:flex;gap:18px;font-size:13.5px;color:#6b574e}
+.vl-cta{background:#44342f;color:#f8f5f0;border-radius:99px;padding:8px 16px;font-size:13px;font-weight:600;white-space:nowrap}
+.vl-body{flex:1;min-height:0;display:grid;grid-template-columns:1.2fr .8fr;gap:26px;padding:26px 28px}
+.vl-rot{margin:0;font-size:12.5px;color:#7a5d4a}
+.vl-h{margin:12px 0 0;font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:clamp(2.6rem,8cqw,4.4rem);line-height:.95}
+.vl-h em{display:block;padding-left:.8em}
+.vl-lede{margin:14px 0 0;max-width:36ch;font-size:15px;color:#6b574e}
+.vl-tr{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.vl-tr button{border:1px solid #c6a58d;background:none;color:#44342f;border-radius:99px;padding:8px 14px;min-height:38px;font:500 13px Inter,sans-serif;cursor:pointer;transition:background .25s,color .25s}
+.vl-tr button:hover{background:#efe4d9}
+.vl-tr button[aria-pressed=true]{background:#44342f;color:#f8f5f0;border-color:#44342f}
+.vl-ch{margin:12px 0 0;font-family:'Instrument Serif',Georgia,serif;font-size:1.4rem;line-height:1.2;min-height:2.4em;color:#44342f}
+.vl-silk{position:relative;border-radius:999px 999px 26px 26px;overflow:hidden;background:radial-gradient(120% 70% at 15% 0%,#fbf3ec,transparent 55%),radial-gradient(90% 70% at 100% 100%,#c6a58d,transparent 62%),linear-gradient(160deg,#efe4d9,#d7b8a8 58%,#e9ded3);min-height:0}
+.vl-silk::before{content:"";position:absolute;inset:-30%;background:repeating-radial-gradient(ellipse at 30% 120%,rgba(255,255,255,.0) 0 18px,rgba(255,255,255,.22) 24px,rgba(255,255,255,0) 32px);transform:rotate(-12deg)}
+.vl-silk::after{content:"";position:absolute;inset:0;background:radial-gradient(170px circle at var(--lx,40%) var(--ly,35%),rgba(255,255,255,.85),transparent 70%);mix-blend-mode:soft-light;transition:background-position .2s}
+@container (max-width:640px){.vl{inset:10px}.vl-nav{display:none}.vl-body{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr);padding:18px;gap:14px}.vl-silk{order:-1;min-height:120px;border-radius:120px 120px 18px 18px}.vl-lede{display:none}.vl-h{font-size:2.6rem}}
+
+/* cena: Seletto */
+.se{position:absolute;inset:0;display:grid;grid-template-columns:.9fr 1.1fr;background:#141414;color:#F7F5F0}
+.se-ph{position:relative;overflow:hidden;background:#1d1d1d}
+.se-pw{position:absolute;inset:-16px}
+.se-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 25%}
+.se-ph::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 55%,#141414),linear-gradient(transparent 60%,rgba(20,20,20,.6))}
+.se-cp{display:flex;flex-direction:column;justify-content:center;padding:28px 34px;min-width:0}
+.se-logo{margin:0;font-family:'Instrument Serif',Georgia,serif;font-size:1.5rem;color:#B69A68}
+.se-h{margin:14px 0 0;font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:clamp(2.1rem,5.4cqw,3.4rem);line-height:1.02}
+.se-q{margin:12px 0 0;color:#d8d5ce;font-size:15px;max-width:40ch}
+.se-l{margin:22px 0 10px;font-size:13.5px;color:#c9c5bc}
+.se-ev{display:flex;flex-wrap:wrap;gap:8px}
+.se-ev button{border:1px solid #6b675f;background:none;color:#F7F5F0;border-radius:99px;padding:8px 14px;min-height:38px;font:500 13px Inter,sans-serif;cursor:pointer;transition:background .25s,border-color .25s,color .25s}
+.se-ev button:hover{border-color:#B69A68}
+.se-ev button[aria-pressed=true]{background:#B69A68;border-color:#B69A68;color:#141414}
+.se-sum{margin:16px 0 0;padding-top:14px;border-top:1px solid rgba(182,154,104,.35);font-size:14.5px;color:#d6d2c9;min-height:4.6em}
+.se-sum b{color:#F7F5F0;font-weight:500}
+@container (max-width:640px){.se{grid-template-columns:1fr;grid-template-rows:112px minmax(0,1fr)}.se-ph::after{background:linear-gradient(transparent 40%,#141414)}.se-cp{padding:0 16px 14px;justify-content:flex-start}.se-q{display:none}.se-logo{font-size:1.3rem}.se-h{font-size:1.75rem;margin-top:8px}.se-l{margin:14px 0 8px}.se-ev{gap:6px}.se-ev button{padding:6px 12px;min-height:36px;font-size:12.5px}.se-sum{min-height:0;margin-top:12px;padding-top:10px;font-size:13.5px}}
+
+/* cena: academia de jiu-jitsu */
+.ac{position:absolute;inset:0;overflow:hidden;display:flex;flex-direction:column;justify-content:center;padding:84px clamp(20px,5cqw,48px) 34px;background:#0a0a0a;color:#e5e5e5}
+.ac-belt{position:absolute;left:-5%;right:-5%;top:30px;height:16px;background:#e50914;transform:rotate(-5deg) scaleX(var(--b,1));transform-origin:0 50%;transition:transform 1.2s cubic-bezier(.16,1,.3,1);opacity:.9}
+.ac-in{position:relative;z-index:1}
+.ac-k{margin:0;font-size:13.5px;color:#a3a3a3}
+.ac-h{margin:10px 0 0;font-weight:800;text-transform:uppercase;font-size:clamp(3rem,12.5cqw,7.4rem);line-height:.86;letter-spacing:-.035em;color:#fff}
+.ac-p{margin:20px 0 0;max-width:44ch;color:#d4d4d4;font-size:15.5px}
+.ac-btn{margin-top:22px;display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 22px;border:0;border-radius:6px;background:#cc0711;color:#fff;font:700 15px Inter,sans-serif;cursor:pointer;transition:transform .2s,background .2s}
+.ac-btn:hover{background:#a8060e}.ac-btn:active{transform:scale(.97)}
+.ac-btn svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ac-msg{margin:14px 0 0;max-width:40ch;padding:10px 14px;border-radius:14px 14px 14px 4px;background:#1f2c25;color:#e7f5ec;font-size:14px;line-height:1.5;opacity:0;transform:translateY(8px);transition:opacity .35s,transform .35s}
+.ac-msg.on{opacity:1;transform:none}
+.ac-msg small{display:block;color:#9fbfae;font-size:12px;margin-bottom:2px}
+@supports(overflow:clip){.gj-case,.im,.vl,.vl-silk,.se-ph,.ac{overflow:clip}}
 </style></head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="kg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#12a8ff"/><stop offset="1" stop-color="#3a46ff"/></linearGradient>
@@ -238,17 +612,15 @@ h2{max-width:22ch}
 <div class="card tilt rv"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4M5 5l3 3M16 16l3 3M19 5l-3 3M8 16l-3 3"/></svg><h3 data-i="p2t"></h3><p data-i="p2d"></p></div>
 <div class="card tilt rv"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg><h3 data-i="p3t"></h3><p data-i="p3d"></p></div></div></section>
 <section id="process"><h2 class="rv" data-i="prH"></h2><p class="lead rv" data-i="prP"></p><div class="rail" id="rail"></div></section>
-<section id="showcase"><h2 class="rv" data-i="cH"></h2><p class="lead rv" data-i="cP"></p>
-<div class="vt" id="vt">
-<div class="vt-tabs" role="tablist" id="vtTabs" data-a="vtTabsA"></div>
-<div class="vt-frame"><div class="vt-bar" aria-hidden="true"><b></b><b></b><b></b><p class="vt-url"><span>Feira do Dia</span> · <span data-i="vtKind" style="color:inherit"></span></p></div>
-<div class="vt-stage"><button type="button" class="vt-nav vt-prev" id="vtPrev" data-a="vtPrevA">←</button><div class="vt-strip" id="vtStrip" tabindex="0" role="tabpanel" data-a="vtStripA"></div><button type="button" class="vt-nav vt-next" id="vtNext" data-a="vtNextA">→</button>
-<p class="vt-hint" aria-hidden="true">↔ <span data-i="vtHint"></span></p></div></div>
-<div class="vt-info"><div><p class="vt-count" id="vtCount" aria-live="polite"></p><h3>Feira do Dia</h3><p data-i="vtDesc"></p><p class="vt-step" id="vtStep"></p></div>
-<div><ul class="vt-feats" id="vtFeats"></ul><div class="vt-ev" id="vtEv"></div></div></div>
-</div>
-<div class="vt-more"><h3 data-i="gH"></h3><div class="sol" id="gh"></div><p class="note" id="gst" role="status"></p>
-<a class="btn p mag" style="margin-top:18px" href="https://github.com/DevAlexandreDias?tab=repositories" target="_blank" rel="noopener" data-i="gAll"></a></div>
+<section id="showcase" aria-labelledby="pfH">
+<div class="pf-head"><div><h2 class="rv" id="pfH" data-i="pfH"></h2><p class="lead rv" data-i="pfP"></p></div><ul class="pf-key rv" id="pfKey" data-a="pfKeyA"></ul></div>
+<div class="pf" id="pf">
+<div class="pf-index"><div class="pf-tabs" role="tablist" id="pfTabs" data-a="pfTabsA"></div><p class="pf-gh"><a href="https://github.com/DevAlexandreDias?tab=repositories" target="_blank" rel="noopener" data-i="gAll"></a></p></div>
+<div class="pf-panel" id="pfPanel" role="tabpanel">
+<div class="pf-bar"><b aria-hidden="true"></b><b aria-hidden="true"></b><b aria-hidden="true"></b><p class="pf-url" id="pfUrl" aria-hidden="true"></p><div class="pf-tools" id="pfTools"></div></div>
+<div class="pf-stage" id="pfStage"><div class="pf-beam" id="pfBeam" aria-hidden="true"></div></div>
+<div class="pf-info" id="pfInfo"></div>
+</div></div>
 <div class="vt-more"><h3 data-i="cMore"></h3><div class="sol" id="proj"></div></div></section>
 
 <section id="why"><h2 class="rv" data-i="wH"></h2><ul class="why" id="whys"></ul>
@@ -305,7 +677,7 @@ prH:"Como trabalhamos",prP:"Um caminho claro, da primeira conversa até um produ
 ST:[["01 Descoberta","Entendemos o seu negócio, os desafios e as metas."],["02 Estratégia","Desenhamos a arquitetura e definimos a melhor abordagem tecnológica."],["03 Engenharia","Desenvolvemos, integramos e testamos a sua solução."],["04 Implantação","Colocamos o produto no ar e garantimos que tudo funcione."],["05 Evolução","Melhoramos e escalamos a sua tecnologia continuamente."]],
 tH:"Nosso ecossistema de desenvolvimento",tP:"As tecnologias e ferramentas com que trabalhamos. É o nosso conjunto de ferramentas, não uma afirmação de que tudo está em produção em cada projeto.",
 TG:{Frontend:["React","Next.js","TypeScript","JavaScript","Tailwind CSS"],Backend:["Python","FastAPI","Node.js"],"Bancos de dados":["PostgreSQL","SQLite"],Infraestrutura:["Docker","Plataformas cloud","APIs REST","Git","GitHub"],IA:["OpenAI API","Claude API","Agentes de IA","Integrações com LLMs"]},
-cH:"Um e-commerce completo, no ar",cP:"Uma prévia das telas reais da Feira do Dia, a loja de hortifruti que construímos, do jeito que o cliente vê no celular. É um projeto de demonstração: os pedidos não são reais.",cMore:"Outras ideias que podemos construir para você",vtKind:"E-commerce de hortifruti",vtHint:"Arraste para ver o sistema inteiro",vtTabsA:"Telas do e-commerce",vtStripA:"Telas da Feira do Dia. Use as setas do teclado para navegar.",vtPrevA:"Tela anterior",vtNextA:"Próxima tela",vtDesc:"Loja online de frutas e verduras em João Pessoa. O cliente monta a sacola, escolhe entrega ou retirada, o dia e o horário, e paga como preferir.",VT:[["Vitrine","Página inicial com o quadro do dia e as ofertas da semana."],["Categoria","Filtros por departamento, busca sem acento e etiquetas de preço."],["Produto","Detalhes, peso aproximado e produtos parecidos."],["Sacola","Itens, quantidades e quanto falta para a entrega grátis."],["Entrega","Entrega ou retirada, dia, horário e endereço pelo CEP."],["Pagamento","Pix, cartão na entrega ou dinheiro, e o que fazer se faltar item."],["Pedido feito","Confirmação com número do pedido e resumo da entrega."]],VF:["Compra em 3 etapas, sem precisar criar conta","Endereço preenchido automaticamente pelo CEP","Pix, cartão na entrega ou dinheiro com troco","Conta opcional com histórico de pedidos"],VE:["7 telas reais","Celular e computador","Compra sem cadastro","Acessibilidade WCAG 2.2 AA verificada"],vtKindL:"E-COMMERCE",tag:"Conceito, não é projeto de cliente",prCta:"Quero um assim",
+pfH:"Explore os projetos",pfP:"Escolha um projeto e teste a experiência.",pfTabsA:"Projetos",pfKeyA:"Status dos projetos",cMore:"Outras ideias que podemos construir para você",vtTabsA:"Telas do e-commerce",vtPrevA:"Tela anterior",vtNextA:"Próxima tela",vtDesc:"Loja online de frutas e verduras em João Pessoa. O cliente monta a sacola, escolhe entrega ou retirada, o dia e o horário, e paga como preferir.",VT:[["Vitrine","Página inicial com o quadro do dia e as ofertas da semana."],["Categoria","Filtros por departamento, busca sem acento e etiquetas de preço."],["Produto","Detalhes, peso aproximado e produtos parecidos."],["Sacola","Itens, quantidades e quanto falta para a entrega grátis."],["Entrega","Entrega ou retirada, dia, horário e endereço pelo CEP."],["Pagamento","Pix, cartão na entrega ou dinheiro (pagamento simulado), e o que fazer se faltar item."],["Pedido feito","Confirmação com número do pedido e resumo da entrega."]],VF:["Compra em 3 etapas, sem precisar criar conta","Endereço preenchido automaticamente pelo CEP","Pix, cartão na entrega ou dinheiro com troco","Conta opcional com histórico de pedidos"],VE:["7 telas reais","Celular e computador","Compra sem cadastro","Acessibilidade WCAG 2.2 AA verificada"],tag:"Conceito, não é projeto de cliente",prCta:"Quero um assim",
 PJ:[["Cardápio digital com pedidos no WhatsApp","Os clientes veem os produtos e enviam o pedido direto para você.",""],["Site institucional","Apresenta a empresa, os serviços e facilita o contato.",""],["Sistema de gestão sob medida","Clientes, vendas e estoque organizados em um só lugar.",""],["Atendente virtual no WhatsApp","Responde as dúvidas mais comuns e chama a equipe quando precisa.",""],["Agendamento online","Clientes marcam horário pelo celular e recebem lembrete no WhatsApp.",""]],
 wH:"Feito com propósito. Projetado para crescer.",W:["Soluções sob medida para cada negócio","Arquitetura moderna e escalável","Automação que economiza tempo","Tecnologia inteligente","Desempenho e segurança","Visão técnica de longo prazo"],
 m1:"Processo manual",m2:"Fluxo automatizado",F:[["E-mail","Cópia para planilha","Acompanhamento manual","Relatório feito à mão"],["Pedido recebido","Sincronização via API","Roteamento automático","Dashboard em tempo real"]],
@@ -319,8 +691,7 @@ mBio1:"Alexandre Dias é o fundador da KODEX e estudante de Ciência da Computa�
 mBio2:"Seus interesses incluem desenvolvimento em Python, UX/UI design, inteligência artificial e machine learning, ampliando continuamente o conhecimento por meio dos estudos acadêmicos e de projetos práticos.",
 mEdu:"Estudante de Ciência da Computação — FPB (Faculdade Internacional da Paraíba)",mMl:"Estudando Machine Learning com base no curso de Andrew Ng, de Stanford (em andamento)",mGh:"Ver GitHub",
 mSk:["Sites","UX/UI","Engenharia de software","Inteligência artificial","Machine Learning","Python"],
-gH:"Também no ar",gP:"Um projeto real, com o código aberto no GitHub.",gAll:"Ver mais no GitHub",gOpen:"Ver repositório",gUp:"Atualizado em",gLoad:"Carregando projetos do GitHub…",gLive:"Dados atualizados direto da API do GitHub.",gErr:"Não foi possível consultar a API agora. Exibindo o último registro salvo, de 24/11/2026.",
-GD:["Site de apresentação de uma academia de jiu-jitsu, feito em HTML. O código está aberto no GitHub."],
+gAll:"Ver mais no GitHub",
 jH:"Sempre construindo. Sempre aprendendo.",jP:"Uma jornada de estudo e desenvolvimento em andamento, não uma lista de certificações.",
 J:[["Python","Programação, automação e desenvolvimento backend."],["UX/UI Design","Experiência do usuário, design de interfaces e visão de produto digital."],["Ciência da Computação","Base acadêmica em algoritmos, programação e pensamento computacional."],["Machine Learning","Estudo dos conceitos de machine learning pelo curso de Andrew Ng, de Stanford."],["IA e engenharia de software","Exploração de sistemas inteligentes e arquitetura moderna de software."]],
 aMenu:"Abrir menu",skip:"Pular para o conteúdo",nQ:"FAQ",hWa:"Falar no WhatsApp",aWa:"Falar no WhatsApp",wafabT:"WhatsApp",
@@ -329,7 +700,7 @@ AU:["Restaurantes","Lanchonetes","Lojas","Academias","Clínicas","Construtoras",
 pH:"Se você sente que:",PN:[["O seu cardápio ou catálogo é um PDF perdido no WhatsApp","Criamos um catálogo digital rápido, com pedidos direto no WhatsApp."],["Os clientes não encontram o seu negócio na internet","Fazemos um site que apresenta a empresa e passa confiança."],["O controle está em planilhas e papel","Montamos um sistema com as regras do seu negócio."],["Vendas, contratos e atendimento ficam espalhados","Juntamos tudo em um só lugar, com automações e atendente virtual."]],
 pClose:"Não é falta de esforço. É falta de estrutura.",pCta:"Falar no WhatsApp",pCta2:"Ver como trabalhamos",
 qH:"Perguntas frequentes",QA:[["Quanto custa?","Depende do que você precisa. Conversamos sobre o projeto e enviamos uma proposta por escrito."],["Quanto tempo leva?","Depende do tamanho do projeto. Combinamos o prazo antes de começar."],["Preciso entender de tecnologia?","Não. Explicamos tudo em linguagem simples e cuidamos da parte técnica."],["Vocês acompanham depois da entrega?","Sim, combinamos o acompanhamento depois da entrega junto com a proposta."],["Como funciona o pagamento?","A forma de pagamento é definida na proposta, antes de começar."]],qCta:"Falar no WhatsApp",
-kSel:"O que você precisa?",WO:["Site institucional","Catálogo ou cardápio digital","Sistema sob medida","Automação e atendente virtual","Ainda não sei"],kPrev:"Mensagem que será enviada:",waMsg:"Olá! Vim pelo site da KODEX Technology e quero falar sobre: %s.",GT:["Site de academia de jiu-jitsu"],
+kSel:"O que você precisa?",WO:["Site institucional","Catálogo ou cardápio digital","Sistema sob medida","Automação e atendente virtual","Ainda não sei"],kPrev:"Mensagem que será enviada:",waMsg:"Olá! Vim pelo site da KODEX Technology e quero falar sobre: %s.",
 ftag:"Engenharia do amanhã, hoje.",fPh:"Links sociais provisórios",copy:"© 2026 KODEX Technology. Todos os direitos reservados."},
 en:{title:"KODEX Technology — We build what’s next",desc:"KODEX Technology engineers custom software, automation and artificial intelligence for businesses.",
 aNav:"Main navigation",aHome:"KODEX Technology, home",aLang:"Language",
@@ -348,7 +719,7 @@ prH:"How we work",prP:"A clear path from the first conversation to a product tha
 ST:[["01 Discovery","We understand your business, challenges and goals."],["02 Strategy","We design the architecture and define the best technological approach."],["03 Engineering","We develop, integrate and test your solution."],["04 Deployment","We launch your product and ensure everything works correctly."],["05 Evolution","We continuously improve and scale your technology."]],
 tH:"Our development ecosystem",tP:"The technologies and tools we work with. This is our toolkit, not a claim that every item is in production for every project.",
 TG:{Frontend:["React","Next.js","TypeScript","JavaScript","Tailwind CSS"],Backend:["Python","FastAPI","Node.js"],Databases:["PostgreSQL","SQLite"],Infrastructure:["Docker","Cloud platforms","REST APIs","Git","GitHub"],AI:["OpenAI API","Claude API","AI agents","LLM integrations"]},
-cH:"A complete e-commerce, live",cP:"A preview of the real screens of Feira do Dia, the produce store we built, exactly as customers see it on their phone. It is a demo project: orders are not real.",cMore:"Other ideas we can build for you",vtKind:"Produce e-commerce",vtHint:"Drag to see the whole system",vtTabsA:"E-commerce screens",vtStripA:"Feira do Dia screens. Use the arrow keys to browse.",vtPrevA:"Previous screen",vtNextA:"Next screen",vtDesc:"An online fruit and vegetable store in João Pessoa. Customers fill their bag, choose delivery or pickup, the day and time, and pay how they like.",VT:[["Storefront","Home page with today’s board and the weekly deals."],["Category","Department filters, accent-insensitive search and price tags."],["Product","Details, approximate weight and similar products."],["Bag","Items, quantities and how much is left for free delivery."],["Delivery","Delivery or pickup, day, time slot and address from the postal code."],["Payment","Pix, card on delivery or cash, and what to do if an item is missing."],["Order placed","Confirmation with order number and delivery summary."]],VF:["3-step checkout, no account needed","Address filled in automatically from the postal code","Pix, card on delivery or cash with change","Optional account with order history"],VE:["7 real screens","Phone and desktop","Guest checkout","WCAG 2.2 AA accessibility checked"],vtKindL:"E-COMMERCE",tag:"Concept, not a client project",prCta:"I want one like this",
+pfH:"Explore the projects",pfP:"Choose a project and try the experience.",pfTabsA:"Projects",pfKeyA:"Project status",cMore:"Other ideas we can build for you",vtTabsA:"E-commerce screens",vtPrevA:"Previous screen",vtNextA:"Next screen",vtDesc:"An online fruit and vegetable store in João Pessoa. Customers fill their bag, choose delivery or pickup, the day and time, and pay how they like.",VT:[["Storefront","Home page with today’s board and the weekly deals."],["Category","Department filters, accent-insensitive search and price tags."],["Product","Details, approximate weight and similar products."],["Bag","Items, quantities and how much is left for free delivery."],["Delivery","Delivery or pickup, day, time slot and address from the postal code."],["Payment","Pix, card on delivery or cash (simulated payment), and what to do if an item is missing."],["Order placed","Confirmation with order number and delivery summary."]],VF:["3-step checkout, no account needed","Address filled in automatically from the postal code","Pix, card on delivery or cash with change","Optional account with order history"],VE:["7 real screens","Phone and desktop","Guest checkout","WCAG 2.2 AA accessibility checked"],tag:"Concept, not a client project",prCta:"I want one like this",
 PJ:[["Digital menu with WhatsApp orders","Customers browse products and send the order straight to you.",""],["Institutional website","Presents the company and services and makes contact easy.",""],["Custom management system","Customers, sales and stock organized in one place.",""],["Virtual assistant on WhatsApp","Answers common questions and calls the team when needed.",""],["Online booking","Customers book on their phone and get a WhatsApp reminder.",""]],
 wH:"Built with purpose. Engineered for growth.",W:["Solutions tailored to each business","Modern and scalable architecture","Automation that saves time","Intelligent technology","Performance and security","Long-term technical vision"],
 m1:"Manual process",m2:"Automated workflow",F:[["Email","Copy to spreadsheet","Manual follow-up","Report by hand"],["Request in","API sync","Automated routing","Live dashboard"]],
@@ -362,8 +733,7 @@ mBio1:"Alexandre Dias is the founder of KODEX and a Computer Science student at 
 mBio2:"His interests include Python development, UX/UI design, artificial intelligence and machine learning, continuously expanding his knowledge through academic studies and practical projects.",
 mEdu:"Computer Science student — FPB (Faculdade Internacional da Paraíba)",mMl:"Studying Machine Learning through Stanford’s course by Andrew Ng (in progress)",mGh:"View GitHub",
 mSk:["Python","UX/UI","Software engineering","Web development","Artificial intelligence","Machine Learning"],
-gH:"Also live",gP:"A real project, with the code open on GitHub.",gAll:"See more on GitHub",gOpen:"View repository",gUp:"Updated",gLoad:"Loading projects from GitHub…",gLive:"Data updated live from the GitHub API.",gErr:"Couldn’t reach the API right now. Showing the last saved snapshot from 24 Nov 2026.",
-GD:["Presentation website for a jiu-jitsu academy, built in HTML. The code is open on GitHub."],
+gAll:"See more on GitHub",
 jH:"Always Building. Always Learning.",jP:"An ongoing journey of study and development, not a list of certifications.",
 J:[["Python","Programming, automation and backend development."],["UX/UI Design","User experience, interface design and digital product thinking."],["Computer Science","Academic foundation in algorithms, programming and computational thinking."],["Machine Learning","Studying machine learning concepts through Stanford’s Andrew Ng course."],["AI & Software Engineering","Exploring intelligent systems and modern software architecture."]],
 aMenu:"Open menu",skip:"Skip to content",nQ:"FAQ",hWa:"Chat on WhatsApp",aWa:"Chat on WhatsApp",wafabT:"WhatsApp",
@@ -372,12 +742,10 @@ AU:["Restaurants","Snack bars","Shops","Gyms","Clinics","Construction companies"
 pH:"If you feel that:",PN:[["Your menu or catalog is a PDF lost in WhatsApp","We build a fast digital catalog with orders straight to WhatsApp."],["Customers can’t find your business online","We build a website that presents your company and builds trust."],["Control lives in spreadsheets and paper","We build a system around your business rules."],["Sales, contracts and support are scattered","We bring it all into one place, with automations and a virtual assistant."]],
 pClose:"It’s not a lack of effort. It’s a lack of structure.",pCta:"Chat on WhatsApp",pCta2:"See how we work",
 qH:"Frequently asked questions",QA:[["How much does it cost?","It depends on what you need. We talk about the project and send a written proposal."],["How long does it take?","It depends on the size of the project. We agree on the deadline before we start."],["Do I need to understand technology?","No. We explain everything in plain language and handle the technical side."],["Do you follow up after delivery?","Yes, we agree on follow-up after delivery as part of the proposal."],["How does payment work?","The payment method is set in the proposal, before we start."]],qCta:"Chat on WhatsApp",
-kSel:"What do you need?",WO:["Institutional website","Digital catalog or menu","Custom system","Automation and virtual assistant","Not sure yet"],kPrev:"Message that will be sent:",waMsg:"Hello! I found KODEX Technology’s website and want to talk about: %s.",GT:["Jiu-jitsu academy website"],
+kSel:"What do you need?",WO:["Institutional website","Digital catalog or menu","Custom system","Automation and virtual assistant","Not sure yet"],kPrev:"Message that will be sent:",waMsg:"Hello! I found KODEX Technology’s website and want to talk about: %s.",
 ftag:"Engineering tomorrow, today.",fPh:"Placeholder social links",copy:"© 2026 KODEX Technology. All rights reserved."}};
 let L=(()=>{try{return localStorage.getItem('kdx-lang')}catch(e){}})();if(L!=='en')L='pt';
-let auto=false,ghs='gLoad';
-const G=[["academia-rosenildo-francelino","HTML","2026-10-14"]],LC={Python:'#3572A5','Jupyter Notebook':'#DA5B0B',HTML:'#e34c26'};
-function gh(){const t=D[L],f=L==='pt'?'pt-BR':'en-US';$('#gh').innerHTML=G.map((r,i)=>`<article class="card tilt in"><div class="mock"><div class="bar"><b></b><b></b><b></b><span class="tech">${r[0]}</span></div><div class="bd gl"><span class="dot" style="background:${LC[r[1]]||'#888'}"></span>${r[1]}</div></div><h3>${t.GT[i]}</h3><p>${t.GD[i]}</p><p class="tech">${t.gUp} ${new Date(r[2]).toLocaleDateString(f)}</p><a class="btn mag" href="https://github.com/DevAlexandreDias/${r[0]}" target="_blank" rel="noopener">${t.gOpen}</a></article>`).join('');$('#gst').textContent=t[ghs]}
+let auto=false;
 const WA='5583998933003';let wi=4;
 function setWA(){const t=D[L],m=t.waMsg.replace('%s',t.WO[wi]),u='https://wa.me/'+WA+'?text='+encodeURIComponent(m);['#nwa','#hwa','#wafab','#fwa','#qwa','#pwa'].forEach(i=>{const e=$(i);if(e)e.href=u});$('#wprev').textContent=m}
 function ext2(){const t=D[L];$('#au').innerHTML=t.AU.map(x=>`<span class="chip">${x}</span>`).join('');
@@ -387,7 +755,7 @@ $('#wo').innerHTML=t.WO.map((x,i)=>`<button type="button" aria-pressed="${i===wi
 document.querySelectorAll('#wo button').forEach((b,i)=>b.onclick=()=>{wi=i;document.querySelectorAll('#wo button').forEach((c,j)=>c.setAttribute('aria-pressed',j===i));setWA()});setWA()}
 function extra(){const t=D[L];$('#msk').innerHTML=t.mSk.map(x=>`<span class="chip">${x}</span>`).join('');
 $('#jl').innerHTML=t.J.map((j,i)=>`<li><button aria-expanded="${i===0}"><b>${j[0]}</b><span>${j[1]}</span></button></li>`).join('');
-document.querySelectorAll('.jl button').forEach(b=>b.onclick=()=>b.setAttribute('aria-expanded',b.getAttribute('aria-expanded')!=='true'));gh();ext2()}
+document.querySelectorAll('.jl button').forEach(b=>b.onclick=()=>b.setAttribute('aria-expanded',b.getAttribute('aria-expanded')!=='true'));ext2()}
 const ic=['<path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13 6l-2 12"/>','<rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18"/>','<path d="M4 5h2l2 10h10l2-7H7"/><circle cx="9" cy="19" r="1"/><circle cx="17" cy="19" r="1"/>','<path d="M12 3a4 4 0 00-4 4v1a4 4 0 000 8v1a4 4 0 008 0v-1a4 4 0 000-8V7a4 4 0 00-4-4z"/>','<path d="M4 12a8 8 0 0114-5M20 12a8 8 0 01-14 5M18 3v4h-4M6 21v-4h4"/>','<ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>'];
 const sv=i=>`<svg viewBox="0 0 24 24" aria-hidden="true">${ic[i]}</svg>`;
 function render(){const t=D[L];
@@ -404,7 +772,7 @@ const v=$('#t').value;$('#t').innerHTML=`<option value="">${t.sel}</option>`+t.S
 flow();document.querySelectorAll('.err').forEach(e=>e.textContent='');$('#ok').textContent='';
 document.querySelectorAll('[data-m]').forEach(m=>{const go=()=>m.querySelectorAll('s').forEach(b=>b.style.height=(25+Math.random()*70)+'%');m.addEventListener('mouseenter',go);go()});
 document.querySelectorAll('[data-t]').forEach(a=>a.onclick=()=>$('#t').value=a.dataset.t);
-vt();bind();sc()}
+pf();bind();sc()}
 function flow(){const t=D[L],a=t.F[+auto];$('#flow').innerHTML=a.map((x,i)=>(i?'<span class="arr" aria-hidden="true">→</span>':'')+`<span class="node">${x}</span>`).join('');$('#fn').textContent=t.FN[+auto];$('#shift').classList.toggle('auto',auto);$('#b1').setAttribute('aria-pressed',!auto);$('#b2').setAttribute('aria-pressed',auto)}
 $('#b1').onclick=()=>{auto=false;flow()};$('#b2').onclick=()=>{auto=true;flow()};
 function setL(l){if(l===L)return;L=l;try{localStorage.setItem('kdx-lang',l)}catch(e){}const m=$('#main');m.classList.add('sw');setTimeout(()=>{render();m.classList.remove('sw')},rm?0:250)}
@@ -424,30 +792,309 @@ document.querySelectorAll('.tilt').forEach(c=>{if(c._b)return;c._b=1;c.addEventL
 }
 if(fine){const cu=$('#cur');addEventListener('mousemove',e=>{cu.style.left=e.clientX+'px';cu.style.top=e.clientY+'px';cu.classList.toggle('h',!!e.target.closest('a,button,.card'))})}
 
-let vi=0;
-function vt(){const t=D[L],n=t.VT.length,tabs=$('#vtTabs'),st=$('#vtStrip'),files=['1-vitrine','2-categoria','3-produto','4-sacola','5-entrega','6-pagamento','7-pedido'];
-tabs.innerHTML=t.VT.map((v,i)=>`<button type="button" role="tab" id="vtt${i}" aria-selected="${i===vi}" tabindex="${i===vi?0:-1}" aria-controls="vtStrip">${v[0]}</button>`).join('');
-st.innerHTML=t.VT.map((v,i)=>`<figure class="vt-ph${i===vi?' on':''}"><div class="dev"><img src="assets/feira/${files[i]}.webp" width="585" height="1266" alt="${v[0]}: ${v[1]}" loading="${i<3?'eager':'lazy'}" draggable="false"></div><figcaption>${v[0]}</figcaption></figure>`).join('');
-$('#vtFeats').innerHTML=t.VF.map(x=>`<li>${x}</li>`).join('');$('#vtEv').innerHTML=t.VE.map(x=>`<span>${x}</span>`).join('');
-tabs.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>goVt(i,true));vtSet(vi,false)}
-function vtSet(i,scrollTab){const t=D[L],n=t.VT.length;vi=Math.max(0,Math.min(n-1,i));
-$$('#vtTabs button').forEach((b,j)=>{b.setAttribute('aria-selected',j===vi);b.tabIndex=j===vi?0:-1;if(j===vi&&scrollTab)b.scrollIntoView({block:'nearest',inline:'nearest',behavior:rm?'auto':'smooth'})});
-$$('#vtStrip .vt-ph').forEach((f,j)=>f.classList.toggle('on',j===vi));
-$('#vtCount').innerHTML=`<b>${String(vi+1).padStart(2,'0')}</b> / ${String(n).padStart(2,'0')} · ${t.VT[vi][0].toUpperCase()}`;$('#vtStep').textContent=t.VT[vi][1];
-$('#vtStrip').setAttribute('aria-labelledby','vtt'+vi);$('#vtPrev').disabled=vi===0;$('#vtNext').disabled=vi===n-1}
-function goVt(i,smooth){const st=$('#vtStrip'),f=st.querySelectorAll('.vt-ph')[i];if(!f)return;st.scrollTo({left:f.offsetLeft-(st.clientWidth-f.offsetWidth)/2,behavior:smooth&&!rm?'smooth':'auto'});vtSet(i,true)}
 const $$=s=>[...document.querySelectorAll(s)];
-(function(){const st=$('#vtStrip');let raf=0;
-st.addEventListener('scroll',()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{const c=st.scrollLeft+st.clientWidth/2;let best=0,d=1e9;st.querySelectorAll('.vt-ph').forEach((f,j)=>{const m=Math.abs(f.offsetLeft+f.offsetWidth/2-c);if(m<d){d=m;best=j}});if(best!==vi)vtSet(best,true)})},{passive:true});
+
+/* ===== portfólio interativo: Explore os projetos ===== */
+const PJ=[
+{id:'gj',s:'dev',pa:'#c5a477',url:'https://devalexandredias.github.io/gabrielly-joias/',repo:'gabrielly-joias',up:'2026-11-30T00:45:06Z'},
+{id:'uti',s:'dev',pa:'#e2332e',url:'https://devalexandredias.github.io/Loja-de-notebook/',repo:'Loja-de-notebook',up:'2026-11-27T14:37:54Z'},
+{id:'fd',s:'concept',pa:'#f2b63a',url:'https://devalexandredias.github.io/feira-do-dia/',repo:'feira-do-dia',up:'2026-11-26T16:53:27Z'},
+{id:'im',s:'concept',pa:'#4d6bff',url:'https://devalexandredias.github.io/Suplemento-/',repo:'Suplemento-',up:'2026-11-29T16:28:12Z',sm:1},
+{id:'vl',s:'dev',pa:'#d7b8a8',url:'https://devalexandredias.github.io/vialume/',repo:'vialume',up:'2026-11-29T23:46:02Z',sm:1},
+{id:'se',s:'dev',pa:'#b69a68',url:'https://devalexandredias.github.io/seletto/',repo:'seletto',up:'2026-11-27T13:57:26Z',sm:1},
+{id:'ac',s:'real',pa:'#e50914',url:'https://devalexandredias.github.io/academia-rosenildo-francelino/',repo:'academia-rosenildo-francelino',up:'2026-10-14T14:45:57Z',sm:1}];
+const PF={
+pt:{ST:{real:'Real, no ar',dev:'Em desenvolvimento',concept:'Conceito'},more:'Mais trabalhos',nw:' (abre em nova aba)',code:'Ver código',upd:'Código atualizado em',next:'Próximo projeto:',
+P:{gj:{n:'Gabrielly Joias',k:'Catálogo de joalheria premium',d:'Protótipo de e-commerce para a Gabrielly Joias Premium, joalheria de João Pessoa. Vitrine editorial, coleções com filtros, anel em 3D e pedido de orçamento pelo WhatsApp com o nome e o código da peça.',f:['Vitrine com bandeja de peças e ampliação de detalhes','Anel em 3D com troca de acabamento','Consulta pelo WhatsApp com nome e código da peça','Coleções com busca e filtros por ocasião'],note:'Em desenvolvimento, ainda não é o site oficial da loja. Peças, códigos e acabamentos são demonstrativos e as fotos são do Unsplash; não há preços nem estoque reais.',cta:'Abrir protótipo'},
+uti:{n:'UTI do Notebook',k:'Loja de notebooks seminovos',d:'Site para uma loja de notebooks seminovos e assistência técnica. O cliente busca no catálogo, confere o laudo técnico de cada aparelho, monta o carrinho e envia o pedido pelo WhatsApp.',f:['Catálogo com busca sem acento, filtros e ordenação','Laudo técnico com saúde da bateria e do SSD','Pedido em 4 etapas enviado pelo WhatsApp','Pensado para o celular, com navegação por teclado'],note:'Prévia publicada e em desenvolvimento: parte dos produtos ainda é exemplo. A demonstração acima reproduz a interface real em escala.',cta:'Explorar projeto'},
+fd:{n:'Feira do Dia',k:'Marketplace de hortifruti',d:'Conceito de loja online de frutas e verduras criado para o portfólio da KODEX. O cliente monta a sacola, escolhe entrega ou retirada, o dia e o horário. As telas acima são capturas do próprio projeto.',f:['Compra em 3 etapas, sem precisar criar conta','Endereço preenchido automaticamente pelo CEP','Busca sem acento e categorias por departamento','Conta opcional com histórico de pedidos'],note:'Conceito de portfólio, não é uma loja em operação. Produtos, preços e pedidos são fictícios; o pagamento é apenas simulado, sem cobrança nem entrega.',cta:'Abrir a loja demonstrativa'},
+im:{n:'Ímpeto',k:'E-commerce de suplementos em 3D',d:'Loja de suplementos com embalagens em 3D, catálogo com busca e filtros e página de produto com visualizador. As embalagens acima são renders do próprio projeto.',f:['Hero em WebGL com embalagens em 3D','Catálogo com busca e filtros','Página de produto com visualizador 3D','Checkout demonstrativo'],note:'Conceito: Ímpeto é uma marca fictícia. Produtos, preços e tabelas nutricionais são ilustrativos e nenhum pedido ou pagamento é processado.',cta:'Abrir a loja demonstrativa'},
+vl:{n:'ViaLume',k:'Site de estética com agendamento',d:'Proposta de site para a ViaLume, de depilação a laser e clareamento em João Pessoa. O conceito visual “Light Touch” usa a luz que percorre a pele para guiar o movimento da página.',f:['Hero com escultura 3D','Seletor visual dos três tratamentos','Pedido de agendamento pelo WhatsApp','Fontes servidas pelo próprio site'],note:'Proposta em desenvolvimento pela KODEX, ainda não é o site oficial.',cta:'Abrir proposta'},
+se:{n:'Seletto',k:'Aluguel de ternos',d:'Protótipo de site para a Seletto, loja de aluguel de ternos. O cliente escolhe o evento, o traje de interesse e o melhor horário, e a solicitação segue para o WhatsApp da loja.',f:['Escolha guiada pelo tipo de evento','Catálogo de trajes com filtros','Agendamento de prova pelo WhatsApp','Dados do visitante ficam só no navegador'],note:'Protótipo demonstrativo, não é o site oficial da Seletto. Fotos e trajes são ilustrativos.',cta:'Abrir protótipo'},
+ac:{n:'Academia de jiu-jitsu',k:'Site de apresentação',d:'Site de apresentação de uma academia de jiu-jitsu, feito em HTML. Mostra a filosofia e as modalidades e leva o visitante para a aula experimental pelo WhatsApp.',f:['Página única, leve e responsiva','Aula experimental com mensagem pronta no WhatsApp','Código aberto no GitHub'],note:'',cta:'Ver o site no ar'}},
+gj:{demo:'Peças e fotos demonstrativas',tray:'Bandeja de peças',view:'Visualização',foto:'Foto',d3:'3D',zoom:'Ampliar detalhes',drag:'Arraste para girar',rotL:'Girar para a esquerda',rotR:'Girar para a direita',no3dPiece:'Esta peça não tem modelo 3D',no3d:'O 3D não está disponível neste navegador',err:'Não foi possível carregar a foto. Confira a sua conexão.',codeL:'Código demonstrativo',finL:'Acabamento',F:{dourado:'Dourado champagne',prateado:'Prateado',rose:'Rosé'},see:'Ver detalhes',ask:'Consultar esta joia',close:'Fechar detalhes',waNote:'Nesta demonstração, a conversa abre com a KODEX. No site da loja, ela vai direto para a joalheria com o nome e o código da peça.',detNote:'Peça demonstrativa: nome, código e acabamentos são ilustrativos, sem preço ou estoque reais.',photo:'Foto:',
+msg:(n,c,f)=>`Olá! Vi a demonstração da Gabrielly Joias no site da KODEX e quero consultar a peça ${n} (código ${c}), acabamento ${f}.`,
+P:[{n:'Anel Solitário Aurora',cat:'Anéis',d:'Uma pedra translúcida suspensa por garras finas, sobre um aro de linhas limpas. A peça-símbolo da coleção.',det:['Pedra central translúcida (ilustrativa)','Aro liso de perfil arredondado','Garras finas que deixam a luz atravessar'],alt:'Anel dourado com pedra clara lapidada sobre fundo escuro'},
+{n:'Anel Noturno',cat:'Anéis',d:'Uma pedra de azul profundo emoldurada por brilhos. Para noites que merecem ser lembradas.',det:['Pedra central azul (ilustrativa)','Moldura de pequenos brilhos','Presença marcante'],alt:'Anel dourado com pedra azul retangular cravejado de brilhos'},
+{n:'Colar Ponto de Luz',cat:'Colares',d:'Corrente finíssima com um pequeno pingente que acompanha cada movimento. Um clássico do dia a dia.',det:['Corrente fina','Pingente pequeno','Fecho delicado'],alt:'Mão segurando corrente fina com pingente delicado'},
+{n:'Brinco Gota Escultural',cat:'Brincos',d:'Volumes arredondados que refletem a luz como metal líquido. Contemporâneo e marcante.',det:['Formato de gota volumosa','Superfície polida','Fecho de pressão'],alt:'Par de brincos dourados em formato de gota sobre fundo claro'},
+{n:'Pulseira Elo Fino',cat:'Pulseiras',d:'Elos finos que desenham uma linha de luz no pulso. Para usar sozinha ou em composição.',det:['Corrente de elos finos','Fecho delicado','Combina com relógios'],alt:'Pulso com pulseira de elos finos dourados'},
+{n:'Anel Pétala Rosé',cat:'Anéis',d:'Pequenas pedras claras em composição floral, sobre tom rosé. Romântico sem perder a sofisticação.',det:['Composição floral de pedras claras (ilustrativas)','Acabamento rosé','Delicado para uso diário'],alt:'Anel em tom rosé com pedras claras sobre tecido'}]},
+uti:{devA:'Tamanho da tela da prévia',desk:'Computador',mob:'Celular',mockA:'Prévia interativa do site UTI do Notebook',stepsA:'Telas da prévia',S:['Início','Catálogo','Laudo técnico'],added:'Produto adicionado ao carrinho da prévia'},
+im:{prodA:'Produto',flavor:'Sabor',rotL:'Girar a embalagem para a esquerda',rotR:'Girar a embalagem para a direita',jarA:'Embalagem',ang:['Frente','Lateral','Tabela nutricional','Tampa'],drag:'Arraste a embalagem para girar'},
+vl:{trA:'Tratamentos da prévia'},
+ac:{msgL:'Mensagem pronta no WhatsApp'}},
+en:{ST:{real:'Live, real project',dev:'In development',concept:'Concept'},more:'More work',nw:' (opens in a new tab)',code:'View code',upd:'Code updated on',next:'Next project:',
+P:{gj:{n:'Gabrielly Joias',k:'Premium jewelry catalog',d:'E-commerce prototype for Gabrielly Joias Premium, a jewelry store in João Pessoa. Editorial showcase, filtered collections, a 3D ring and quote requests on WhatsApp with the piece’s name and code.',f:['Showcase with a tray of pieces and detail zoom','3D ring with finish options','WhatsApp inquiry with the piece’s name and code','Collections with search and occasion filters'],note:'In development, not yet the store’s official website. Pieces, codes and finishes are for demonstration and the photos come from Unsplash; there are no real prices or stock.',cta:'Open prototype'},
+uti:{n:'UTI do Notebook',k:'Refurbished laptop store',d:'Website for a refurbished laptop store with repair services. Customers search the catalog, check each device’s technical report, fill the cart and send the order on WhatsApp.',f:['Catalog with accent-insensitive search, filters and sorting','Technical report with battery and SSD health','4-step order sent on WhatsApp','Built for phones first, with keyboard navigation'],note:'Preview published and in development: some products are still examples. The demo here reproduces the real interface at scale.',cta:'Explore project'},
+fd:{n:'Feira do Dia',k:'Produce marketplace',d:'A fruit and vegetable online store concept built for the KODEX portfolio. Customers fill their bag and choose delivery or pickup, the day and the time. The screens here are captures of the project itself.',f:['3-step checkout, no account needed','Address filled in automatically from the postal code','Accent-insensitive search and department categories','Optional account with order history'],note:'A portfolio concept, not an operating store. Products, prices and orders are fictional; payment is only simulated, with no charge or delivery.',cta:'Open the demo store'},
+im:{n:'Ímpeto',k:'3D supplement e-commerce',d:'A supplement store with 3D packaging, a catalog with search and filters and a product page with a viewer. The packages here are renders from the project itself.',f:['WebGL hero with 3D packaging','Catalog with search and filters','Product page with a 3D viewer','Demo checkout'],note:'Concept: Ímpeto is a fictional brand. Products, prices and nutrition tables are illustrative and no order or payment is processed.',cta:'Open the demo store'},
+vl:{n:'ViaLume',k:'Aesthetics website with booking',d:'Website proposal for ViaLume, a laser hair removal and skin lightening studio in João Pessoa. The “Light Touch” visual concept uses light moving across the skin to guide the page’s motion.',f:['Hero with a 3D sculpture','Visual selector for the three treatments','Booking request on WhatsApp','Fonts served by the site itself'],note:'A proposal in development by KODEX, not yet the official website.',cta:'Open proposal'},
+se:{n:'Seletto',k:'Suit rental',d:'Website prototype for Seletto, a suit rental store. Customers choose the event, the outfit they like and the best time, and the request goes to the store’s WhatsApp.',f:['Guided choice by event type','Outfit catalog with filters','Fitting booking on WhatsApp','Visitor data stays in the browser'],note:'A demo prototype, not Seletto’s official website. Photos and outfits are illustrative.',cta:'Open prototype'},
+ac:{n:'Jiu-jitsu academy',k:'Presentation website',d:'Presentation website for a jiu-jitsu academy, built in HTML. It shows the philosophy and the classes and takes visitors to a trial class on WhatsApp.',f:['Single page, light and responsive','Trial class with a ready WhatsApp message','Open source on GitHub'],note:'',cta:'See the live site'}},
+gj:{demo:'Demo pieces and photos',tray:'Tray of pieces',view:'View',foto:'Photo',d3:'3D',zoom:'Zoom into details',drag:'Drag to rotate',rotL:'Rotate left',rotR:'Rotate right',no3dPiece:'This piece has no 3D model',no3d:'3D is not available in this browser',err:'The photo couldn’t load. Check your connection.',codeL:'Demo code',finL:'Finish',F:{dourado:'Champagne gold',prateado:'Silver',rose:'Rose'},see:'See details',ask:'Ask about this piece',close:'Close details',waNote:'In this demo, the chat opens with KODEX. On the store’s website, it goes straight to the jeweler with the piece’s name and code.',detNote:'Demo piece: name, code and finishes are illustrative, with no real price or stock.',photo:'Photo:',
+msg:(n,c,f)=>`Hello! I saw the Gabrielly Joias demo on the KODEX website and want to ask about the ${n} (code ${c}), ${f} finish.`,
+P:[{n:'Anel Solitário Aurora',cat:'Rings',d:'A translucent stone held by fine prongs over a clean band. The signature piece of the collection.',det:['Translucent center stone (illustrative)','Smooth band with a rounded profile','Fine prongs that let the light through'],alt:'Gold ring with a clear cut stone on a dark background'},
+{n:'Anel Noturno',cat:'Rings',d:'A deep blue stone framed by sparkle. For nights worth remembering.',det:['Blue center stone (illustrative)','Frame of small stones','Bold presence'],alt:'Gold ring with a rectangular blue stone surrounded by small stones'},
+{n:'Colar Ponto de Luz',cat:'Necklaces',d:'A very fine chain with a small pendant that follows every move. An everyday classic.',det:['Fine chain','Small pendant','Delicate clasp'],alt:'Hand holding a fine chain with a delicate pendant'},
+{n:'Brinco Gota Escultural',cat:'Earrings',d:'Rounded volumes that reflect light like liquid metal. Contemporary and bold.',det:['Full drop shape','Polished surface','Push-back clasp'],alt:'Pair of gold drop earrings on a light background'},
+{n:'Pulseira Elo Fino',cat:'Bracelets',d:'Fine links that draw a line of light on the wrist. Wear it alone or stacked.',det:['Fine link chain','Delicate clasp','Pairs well with watches'],alt:'Wrist with a fine gold link bracelet'},
+{n:'Anel Pétala Rosé',cat:'Rings',d:'Small clear stones in a floral setting on a rose tone. Romantic and refined.',det:['Floral setting of clear stones (illustrative)','Rose finish','Delicate for everyday wear'],alt:'Rose-toned ring with clear stones on fabric'}]},
+uti:{devA:'Preview screen size',desk:'Desktop',mob:'Phone',mockA:'Interactive preview of the UTI do Notebook website (in Portuguese)',stepsA:'Preview screens',S:['Home','Catalog','Tech report'],added:'Product added to the preview cart'},
+im:{prodA:'Product',flavor:'Flavor',rotL:'Rotate the package left',rotR:'Rotate the package right',jarA:'Package',ang:['Front','Side','Nutrition table','Lid'],drag:'Drag the package to rotate it'},
+vl:{trA:'Preview treatments'},
+ac:{msgL:'Message ready in WhatsApp'}}};
+const ICO={ext:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>',lock:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>',zoom:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2M11 8.5v5M8.5 11h5"/></svg>',wa:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.4-4.2A8 8 0 1112 20a8 8 0 01-3.6-.9L4 20z"/></svg>',l:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>',r:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>',desk:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20h8M12 16v4"/></svg>',mob:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg>'};
+const US=(id,w,h)=>`https://images.unsplash.com/${id}?auto=format&fit=crop&q=72&w=${w}${h?'&h='+h:''}`;
+const hov=matchMedia('(hover:hover) and (pointer:fine)').matches;
+const SC={};let pfId='gj',pfKill=null,pfLive=false,pfTm=0,pfUid=0;
+const pfP=()=>PJ.find(p=>p.id===pfId);
+const pfMQ=matchMedia('(max-width:900px)');
+function pfOrient(){$('#pfTabs').setAttribute('aria-orientation',pfMQ.matches?'horizontal':'vertical')}
+if(pfMQ.addEventListener)pfMQ.addEventListener('change',pfOrient);
+function pf(){const t=PF[L];
+$('#pfKey').innerHTML=['real','dev','concept'].map(s=>`<li><i class="sti" data-s="${s}" aria-hidden="true"></i>${t.ST[s]}</li>`).join('');
+$('#pfTabs').innerHTML=PJ.map((p,i)=>{const x=t.P[p.id];return(p.sm&&!PJ[i-1].sm?`<div class="pf-sep" aria-hidden="true">${t.more}</div>`:'')+`<button type="button" role="tab" class="pf-tab${p.sm?' sm':''}" id="pft-${p.id}" data-p="${p.id}" aria-controls="pfPanel" aria-selected="${p.id===pfId}" tabindex="${p.id===pfId?0:-1}" style="--pa:${p.pa}"><span class="pf-tn">${x.n}</span><span class="pf-tk">${x.k}</span><span class="pf-ts"><i class="sti" data-s="${p.s}" aria-hidden="true"></i>${t.ST[p.s]}</span></button>`}).join('');
+pfOrient();pfChrome();if(pfLive)pfMount(false)}
+function pfDate(p){return new Date(p.up).toLocaleDateString(L==='pt'?'pt-BR':'en-US')}
+function pfChrome(){const p=pfP(),t=PF[L],x=t.P[p.id],pn=$('#pfPanel'),i=PJ.indexOf(p),nx=PJ[(i+1)%PJ.length];
+pn.style.setProperty('--pa',p.pa);pn.setAttribute('aria-labelledby','pft-'+p.id);
+$('#pfUrl').innerHTML=ICO.lock+`<span>${p.url.replace('https://','').replace(/\/$/,'')}</span>`;
+$('#pfInfo').innerHTML=`<div><h3>${x.n}</h3><p class="pf-meta"><span class="pf-pill"><i class="sti" data-s="${p.s}" aria-hidden="true"></i>${t.ST[p.s]}</span><span>${x.k}</span></p><p class="d">${x.d}</p>${x.note?`<p class="pf-note">${x.note}</p>`:''}</div><div><ul class="vt-feats">${x.f.map(v=>`<li>${v}</li>`).join('')}</ul><div class="pf-acts"><a class="btn p mag" href="${p.url}" target="_blank" rel="noopener">${x.cta}${ICO.ext}<span class="sr">${t.nw}</span></a><a class="btn mag" href="https://github.com/DevAlexandreDias/${p.repo}" target="_blank" rel="noopener">${t.code}<span class="sr">${t.nw}</span></a></div><p class="pf-upd">${t.upd} ${pfDate(p)}</p><button type="button" class="pf-next" data-p="${nx.id}">${t.next} <b>${t.P[nx.id].n}</b></button></div>`}
+function pfGo(id,fromNext){if(id===pfId)return;pfId=id;
+$$('#pfTabs [role=tab]').forEach(b=>{const on=b.dataset.p===id;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;if(on&&pfMQ.matches){const c=$('#pfTabs');c.scrollTo({left:b.offsetLeft-parseFloat(getComputedStyle(c).paddingLeft),behavior:rm?'auto':'smooth'})}});
+pfChrome();if(fromNext){$('#pft-'+id).focus({preventScroll:true});$('#pf').scrollIntoView({behavior:rm?'auto':'smooth',block:'start'})}
+pfLive=true;clearTimeout(pfTm);pfTm=setTimeout(()=>pfMount(true),40)}
+function pfMount(anim){const st=$('#pfStage'),p=pfP(),old=st.querySelector('.pf-scene:not(.out)');
+if(pfKill){try{pfKill()}catch(e){}pfKill=null}
+const sc=document.createElement('div');sc.className='pf-scene';st.appendChild(sc);
+const tl=$('#pfTools');tl.innerHTML='';
+try{pfKill=SC[p.id](sc,PF[L],tl)||null}catch(e){console.error(e)}
+if(old){old.classList.add('out');old.inert=true;old.style.zIndex=0;if(anim&&!rm){old.animate([{opacity:1},{opacity:0,transform:'scale(.985)'}],{duration:420,easing:'ease-in',fill:'forwards'}).onfinish=()=>old.remove()}else old.remove()}
+if(anim&&!rm){sc.animate([{opacity:0,clipPath:'inset(7% 9% 7% 9% round 28px)',transform:'scale(1.03)'},{opacity:1,clipPath:'inset(0% 0% 0% 0% round 0px)',transform:'none'}],{duration:780,easing:'cubic-bezier(.16,1,.3,1)'});
+sc.querySelectorAll('[data-in]').forEach((e,i)=>e.animate([{opacity:0,transform:'translateY(18px)'},{opacity:1,transform:'none'}],{duration:640,delay:180+i*80,easing:'cubic-bezier(.16,1,.3,1)',fill:'backwards'}));pfSweep()}}
+function pfSweep(){if(rm)return;$('#pfBeam').animate([{opacity:0,transform:'translateX(-100%)'},{opacity:1,offset:.3},{opacity:0,transform:'translateX(100%)'}],{duration:1150,easing:'cubic-bezier(.45,0,.2,1)'})}
+$('#pfTabs').addEventListener('click',e=>{const b=e.target.closest('[role=tab]');if(b)pfGo(b.dataset.p)});
+$('#pfTabs').addEventListener('keydown',e=>{const ts=$$('#pfTabs [role=tab]'),i=ts.findIndex(b=>b.dataset.p===pfId),n=ts.length;let j=null;
+if(e.key==='ArrowDown'||e.key==='ArrowRight')j=(i+1)%n;if(e.key==='ArrowUp'||e.key==='ArrowLeft')j=(i-1+n)%n;if(e.key==='Home')j=0;if(e.key==='End')j=n-1;if(j===null)return;e.preventDefault();pfGo(ts[j].dataset.p);ts[j].focus()});
+$('#pfInfo').addEventListener('click',e=>{const b=e.target.closest('.pf-next');if(b)pfGo(b.dataset.p,true)});
+(function(){const st=$('#pfStage');if(!fine)return;let raf=0,ev=null;
+st.addEventListener('pointermove',e=>{ev=e;if(raf)return;raf=requestAnimationFrame(()=>{raf=0;const r=st.getBoundingClientRect(),x=ev.clientX-r.left,y=ev.clientY-r.top;st.style.setProperty('--mx',x+'px');st.style.setProperty('--my',y+'px');st.style.setProperty('--px',(x/r.width-.5).toFixed(3));st.style.setProperty('--py',(y/r.height-.5).toFixed(3));st.style.setProperty('--lo',1)})},{passive:true});
+st.addEventListener('pointerleave',()=>{st.style.setProperty('--px',0);st.style.setProperty('--py',0);st.style.setProperty('--lo',0)})})();
+new IntersectionObserver((es,o)=>{if(!es[0].isIntersecting)return;o.disconnect();if(!pfLive){pfLive=true;pfMount(false)}},{rootMargin:'700px 0px'}).observe($('#pf'));
+new IntersectionObserver((es,o)=>{if(!es[0].isIntersecting)return;o.disconnect();if(rm)return;
+$$('#pfTabs [role=tab]').forEach((b,i)=>b.animate([{opacity:0,transform:'translateX(-16px)'},{opacity:1,transform:'none'}],{duration:620,delay:i*55,easing:'cubic-bezier(.16,1,.3,1)',fill:'backwards'}));
+$('#pfPanel').animate([{opacity:0,transform:'translateY(28px) scale(.985)'},{opacity:1,transform:'none'}],{duration:950,easing:'cubic-bezier(.16,1,.3,1)'});setTimeout(pfSweep,350)},{rootMargin:'0px 0px -12% 0px'}).observe($('#pf'));
+(async()=>{try{const c=new AbortController();setTimeout(()=>c.abort(),4000);const r=await fetch('https://api.github.com/users/DevAlexandreDias/repos?per_page=100',{signal:c.signal});if(!r.ok)throw 0;(await r.json()).forEach(x=>{const p=PJ.find(y=>y.repo.toLowerCase()===String(x.name).toLowerCase());if(p&&x.pushed_at)p.up=x.pushed_at})}catch(e){}const u=$('#pfInfo .pf-upd');if(u)u.textContent=PF[L].upd+' '+pfDate(pfP())})();
+
+/* cena: Gabrielly Joias */
+const GJP=[['GJ-AN01','photo-1713950920412-97799efdf870','wOfSP_0MO_g','Andrey Soldatov',['dourado','prateado','rose'],'cristal','50% 55%'],
+['GJ-AN05','photo-1561812350-932aed735105','_OG-hxrBSUQ','Kuromi Lu',['dourado','prateado'],'azul','50% 50%'],
+['GJ-CO01','photo-1623321673989-830eff0fd59f','Z0KoI2aysro','Gabrielle Henderson',['dourado','prateado','rose'],0,'50% 45%'],
+['GJ-BR01','photo-1727990865600-91f8cb8b0168','5S0IV03f0i8','Diego Castañeda',['dourado','prateado'],0,'50% 50%'],
+['GJ-PU01','photo-1633810543462-77c4a3b13f07','h_ssRPj8UZo','Sama Hosseini',['dourado','prateado','rose'],0,'50% 50%'],
+['GJ-AN04','photo-1611955167811-4711904bb9f8','Pxexdj3Q09g','Gary Yost',['rose','dourado'],'cristal','50% 50%']];
+const GJC={dourado:'#D8B27A',prateado:'#D5D8DD',rose:'#E1A58F'};
+const GJ={i:0,fin:'dourado',m:'foto',z:false,no3d:false};
+SC.gj=(el,t)=>{const g=t.gj,uid='gj'+(++pfUid);let ring=null,det=false,alive=true;
+el.innerHTML=`<div class="gj"><div class="gj-show" data-in><div class="gj-case pd" style="--d:-7"><div class="gj-media" data-err="${g.err}"></div><p class="gj-demo">${g.demo}</p></div><div class="gj-tools"></div></div><div class="gj-copy" data-in></div><div class="gj-tray" role="group" aria-label="${g.tray}" data-in>${GJP.map((p,i)=>`<button type="button" class="gj-slot" data-k="${i}" aria-pressed="${i===GJ.i}" tabindex="${i===GJ.i?0:-1}" aria-label="${g.P[i].n}"><img src="${US(p[1],160,160)}" alt="" width="64" height="64" loading="lazy" decoding="async"></button>`).join('')}</div><aside class="gj-det" id="${uid}-d" aria-labelledby="${uid}-dt"></aside></div>`;
+const cs=el.querySelector('.gj-case'),md=el.querySelector('.gj-media');
+if(hov)cs.classList.add('hz');
+const media=anim=>{const p=GJP[GJ.i],x=g.P[GJ.i];
+if(GJ.m==='3d'&&p[5]){md.classList.remove('ld','err');md.querySelectorAll('.gj-img').forEach(o=>o.remove());if(ring){ring.stone(p[5]);ring.fin(GJ.fin);return}
+ring=ring3D(md,GJ.fin,p[5]);if(!ring){GJ.m='foto';GJ.no3d=true}else{if(anim&&!rm)md.animate([{opacity:0},{opacity:1}],{duration:600});return}}
+if(ring){ring.destroy();ring=null}
+const im=new Image();im.className='gj-img';im.alt=x.alt;im.decoding='async';im.sizes='(max-width:700px) 70vw, 380px';
+im.srcset=[480,760,1200].map(w=>US(p[1],w,Math.round(w*1.25))+' '+w+'w').join(', ');im.src=US(p[1],760,950);im.style.objectPosition=p[6];im.style.transformOrigin=p[6];
+md.classList.remove('err');md.classList.add('ld');im.onload=()=>md.classList.remove('ld');im.onerror=()=>{md.classList.remove('ld');md.classList.add('err')};
+const old=[...md.querySelectorAll('.gj-img')];md.appendChild(im);
+if(anim&&!rm){im.animate([{opacity:0,transform:'scale(1.07)'},{opacity:1,transform:'scale(1)'}],{duration:650,easing:'cubic-bezier(.16,1,.3,1)'});old.forEach(o=>o.animate([{opacity:1},{opacity:0}],{duration:420,fill:'forwards'}).onfinish=()=>o.remove())}else old.forEach(o=>o.remove())};
+const tools=()=>{const p=GJP[GJ.i],has=!!p[5]&&!GJ.no3d,tb=el.querySelector('.gj-tools');
+tb.innerHTML=(GJ.m==='3d'&&ring?`<button type="button" class="gj-ic" data-v="l" aria-label="${g.rotL}">${ICO.l}</button><button type="button" class="gj-ic" data-v="r" aria-label="${g.rotR}">${ICO.r}</button><span class="gj-hint">${g.drag}</span>`:`<button type="button" class="gj-ic" data-v="z" aria-pressed="${GJ.z}" aria-label="${g.zoom}">${ICO.zoom}<span>${g.zoom}</span></button>`)+`<div class="seg" role="group" aria-label="${g.view}"><button type="button" data-v="foto" aria-pressed="${GJ.m!=='3d'}">${g.foto}</button><button type="button" data-v="3d" aria-pressed="${GJ.m==='3d'}"${has?'':' disabled'} title="${has?'':(GJ.no3d?g.no3d:g.no3dPiece)}">${g.d3}</button></div>`};
+const wa=()=>{const p=GJP[GJ.i],x=g.P[GJ.i],a=el.querySelector('[data-v=wa]');if(a)a.href='https://wa.me/'+WA+'?text='+encodeURIComponent(g.msg(x.n,p[0],g.F[GJ.fin]))};
+const copy=anim=>{const p=GJP[GJ.i],x=g.P[GJ.i],c=el.querySelector('.gj-copy');if(!p[4].includes(GJ.fin))GJ.fin=p[4][0];
+c.innerHTML=`<p class="gj-cat">${x.cat}</p><p class="gj-name">${x.n}</p><p class="gj-code">${g.codeL} ${p[0]}</p><p class="gj-desc">${x.d}</p><fieldset class="gj-fin"><legend>${g.finL}: <b>${g.F[GJ.fin]}</b></legend>${p[4].map(f=>`<label class="gj-sw" style="--c:${GJC[f]}"><input type="radio" name="${uid}-f" value="${f}"${f===GJ.fin?' checked':''}><span class="sr">${g.F[f]}</span></label>`).join('')}</fieldset><div class="gj-acts"><button type="button" class="gj-b s" data-v="det" aria-expanded="${det}" aria-controls="${uid}-d">${g.see}</button><a class="gj-b p" data-v="wa" href="#" target="_blank" rel="noopener">${ICO.wa}${g.ask}<span class="sr">${t.nw}</span></a></div><p class="gj-wn">${g.waNote}</p>`;wa();
+if(anim&&!rm)[...c.children].forEach((e,i)=>e.animate([{opacity:0,transform:'translateY(12px)'},{opacity:1,transform:'none'}],{duration:520,delay:i*40,easing:'cubic-bezier(.16,1,.3,1)',fill:'backwards'}))};
+const detail=open=>{const d=el.querySelector('.gj-det'),b=el.querySelector('[data-v=det]'),p=GJP[GJ.i],x=g.P[GJ.i];det=open;b&&b.setAttribute('aria-expanded',open);
+if(open){d.innerHTML=`<button type="button" class="gj-x" data-v="x" aria-label="${g.close}">×</button><p class="gj-cat">${x.cat}</p><p class="gj-dt" id="${uid}-dt">${x.n}</p><ul>${x.det.map(v=>`<li>${v}</li>`).join('')}</ul><p>${g.finL}: ${p[4].map(f=>g.F[f]).join(', ')}.</p><p>${g.detNote}</p><p>${g.photo} <a href="https://unsplash.com/photos/${p[2]}" target="_blank" rel="noopener">${p[3]}, Unsplash<span class="sr">${t.nw}</span></a></p>`;d.classList.add('open');setTimeout(()=>{const x2=d.querySelector('.gj-x');x2&&x2.focus()},rm?0:80)}
+else{d.classList.remove('open');b&&b.focus()}};
+const zoom=on=>{cs.classList.toggle('zoom',on)};
+const pick=(i,anim)=>{if(i===GJ.i)return;GJ.i=i;GJ.z=false;zoom(false);
+el.querySelectorAll('.gj-slot').forEach((s,j)=>{s.setAttribute('aria-pressed',j===i);s.tabIndex=j===i?0:-1});
+if(GJ.m==='3d'&&!GJP[i][5])GJ.m='foto';media(anim);copy(anim);tools();if(det)detail(true)};
+const mode=v=>{if(v===GJ.m)return;GJ.m=v;GJ.z=false;zoom(false);media(true);tools();const f=el.querySelector(`.gj-tools [data-v="${GJ.m}"]`);f&&f.focus()};
+el.addEventListener('click',e=>{const s=e.target.closest('.gj-slot');if(s){pick(+s.dataset.k,true);return}
+const b=e.target.closest('[data-v]');if(!b){if(e.target.closest('.gj-media')&&GJ.m!=='3d'){GJ.z=!GJ.z;zoom(GJ.z||(hov&&cs.matches(':hover')));const z=el.querySelector('[data-v=z]');z&&z.setAttribute('aria-pressed',GJ.z)}return}
+const v=b.dataset.v;
+if(v==='z'){GJ.z=!GJ.z;zoom(GJ.z);b.setAttribute('aria-pressed',GJ.z);if(GJ.z)md.querySelectorAll('.gj-img').forEach(i=>i.style.transformOrigin=GJP[GJ.i][6])}
+else if(v==='foto'||v==='3d')mode(v);
+else if(v==='l'&&ring)ring.rot(-45);else if(v==='r'&&ring)ring.rot(45);
+else if(v==='det')detail(!det);else if(v==='x')detail(false)});
+el.addEventListener('change',e=>{if(e.target.name===uid+'-f'){GJ.fin=e.target.value;el.querySelector('.gj-fin legend b').textContent=g.F[GJ.fin];wa();if(ring)ring.fin(GJ.fin)}});
+el.addEventListener('keydown',e=>{if(e.key==='Escape'&&det){e.stopPropagation();detail(false);return}
+if(e.target.closest&&e.target.closest('.gj-slot')){const n=GJP.length;let j=null;if(e.key==='ArrowRight'||e.key==='ArrowDown')j=(GJ.i+1)%n;if(e.key==='ArrowLeft'||e.key==='ArrowUp')j=(GJ.i-1+n)%n;if(e.key==='Home')j=0;if(e.key==='End')j=n-1;if(j===null)return;e.preventDefault();pick(j,true);el.querySelectorAll('.gj-slot')[j].focus()}});
+const org=e=>{const r=md.getBoundingClientRect(),o=`${Math.max(0,Math.min(100,(e.clientX-r.left)/r.width*100))}% ${Math.max(0,Math.min(100,(e.clientY-r.top)/r.height*100))}%`;md.querySelectorAll('.gj-img').forEach(i=>i.style.transformOrigin=o)};
+if(hov){md.addEventListener('pointerenter',()=>{if(GJ.m!=='3d')zoom(true)});md.addEventListener('pointerleave',()=>{if(!GJ.z)zoom(false)})}
+md.addEventListener('pointermove',e=>{if(cs.classList.contains('zoom'))org(e)});
+media(false);copy(false);tools();
+return()=>{alive=false;if(ring){ring.destroy();ring=null}}};
+
+/* anel procedural em three.js (mesma construção do projeto, adaptada à r128) */
+function ring3D(host,fin,stone){const T=window.THREE;if(!T)return null;let R;
+try{R=new T.WebGLRenderer({antialias:true,alpha:true});if(!R.getContext())throw 0}catch(e){return null}
+R.setPixelRatio(Math.min(devicePixelRatio,1.75));R.outputEncoding=T.sRGBEncoding;R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=1.15;R.setClearColor(0,0);
+const cv=R.domElement;cv.className='gj-cv';cv.setAttribute('aria-hidden','true');host.appendChild(cv);
+const sc=new T.Scene(),cam=new T.PerspectiveCamera(28,1,.1,60),CZ=9.6;cam.position.set(0,.45,CZ);
+const pm=new T.PMREMGenerator(R),es=new T.Scene(),eg=[];
+const room=new T.Mesh(new T.BoxGeometry(14,10,14),new T.MeshBasicMaterial({color:0x2b241d,side:T.BackSide}));es.add(room);
+[[6,2.4,0,4.9,0,0xfff1dc,6],[2.4,5,6.9,.5,1,0xffffff,4],[2.4,5,-6.9,.5,-1,0xd9b58a,3.2],[5,2.4,0,0,6.9,0xffffff,2.2]].forEach(([w,h,x,y,z,c,i])=>{const m=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({color:new T.Color(c).multiplyScalar(i),side:T.DoubleSide}));m.position.set(x,y,z);m.lookAt(0,0,0);es.add(m);eg.push(m)});
+const envRT=pm.fromScene(es,.03);sc.environment=envRT.texture;
+const key=new T.SpotLight(0xfff1dc,2.4,30,.5,.6,1);key.position.set(5,5,6);sc.add(key,key.target);
+const rim=new T.DirectionalLight(0xc5a477,1.1);rim.position.set(-6,2,-3);sc.add(rim);
+const fill=new T.DirectionalLight(0xffffff,.45);fill.position.set(0,-3,5);sc.add(fill);
+const G=new T.Group();sc.add(G);
+const Rr=1.15,lw=.2,lh=.3,rc=.07,pr=[];
+[[Rr-lw/2+rc,-lh/2+rc,Math.PI,1.5*Math.PI],[Rr+lw/2-rc,-lh/2+rc,1.5*Math.PI,2*Math.PI],[Rr+lw/2-rc,lh/2-rc,0,.5*Math.PI],[Rr-lw/2+rc,lh/2-rc,.5*Math.PI,Math.PI]].forEach(([cx,cy,a0,a1])=>{for(let i=0;i<=6;i++){const a=a0+(a1-a0)*i/6;pr.push(new T.Vector2(cx+Math.cos(a)*rc,cy+Math.sin(a)*rc))}});pr.push(pr[0].clone());
+const aroG=new T.LatheGeometry(pr,fine?160:96);aroG.rotateX(Math.PI/2);aroG.computeVertexNormals();
+const metal=new T.MeshPhysicalMaterial({color:GJC[fin]||GJC.dourado,metalness:1,roughness:.17,clearcoat:.35,clearcoatRoughness:.12,envMapIntensity:1.5});
+G.add(new T.Mesh(aroG,metal));
+const rp=.5,top=Rr+lw/2;
+const gemG=new T.LatheGeometry([new T.Vector2(.0001,-.62),new T.Vector2(rp,-.04),new T.Vector2(rp,.02),new T.Vector2(rp*.6,.26),new T.Vector2(.0001,.26)],16).toNonIndexed();gemG.computeVertexNormals();
+const gem=new T.MeshPhysicalMaterial({color:0xffffff,metalness:0,roughness:0,transmission:.9,transparent:true,reflectivity:1,clearcoat:1,clearcoatRoughness:0,envMapIntensity:3,flatShading:true,side:T.DoubleSide});
+const setStone=s=>{const b=s==='azul';gem.color.set(b?0x04103c:0xffffff);gem.transmission=b?0:.9;gem.clearcoat=b?.6:1;gem.roughness=b?.06:0;gem.envMapIntensity=b?1.6:3;gem.needsUpdate=true};setStone(stone);
+const gm=new T.Mesh(gemG,gem);gm.position.set(0,top+.56,0);G.add(gm);
+const cesta=new T.Mesh(new T.TorusGeometry(rp*.62,.032,12,48),metal);cesta.rotation.x=Math.PI/2;cesta.position.set(0,top+.14,0);G.add(cesta);
+const gG=new T.CylinderGeometry(.028,.028,.52,10);
+for(let i=0;i<6;i++){const a=i/6*Math.PI*2+Math.PI/6,rx=Math.cos(a)*rp*.86,rz=Math.sin(a)*rp*.86,m=new T.Mesh(gG,metal);m.position.set(rx*.86,top+.42,rz*.86);m.lookAt(rx*1.25,top+1.2,rz*1.25);m.rotateX(Math.PI/2);G.add(m)}
+G.position.y=-.25;G.rotation.set(.12,-.5,0);
+const sh=document.createElement('canvas');sh.width=sh.height=256;const sx=sh.getContext('2d'),sg=sx.createRadialGradient(128,128,4,128,128,120);sg.addColorStop(0,'rgba(0,0,0,.75)');sg.addColorStop(.5,'rgba(0,0,0,.25)');sg.addColorStop(1,'rgba(0,0,0,0)');sx.fillStyle=sg;sx.fillRect(0,0,256,256);
+const shT=new T.CanvasTexture(sh),shM=new T.Mesh(new T.PlaneGeometry(4.2,4.2),new T.MeshBasicMaterial({map:shT,transparent:true,depthWrite:false}));shM.rotation.x=-Math.PI/2;shM.position.y=-.25-Rr-lw/2-.14;sc.add(shM);
+let ay=-.5,ax=.12,vy=0,drag=false,lx=0,ly=0,px=0,py=0,spin=!rm,vis=true,raf=0,last=performance.now();
+const down=e=>{drag=true;lx=e.clientX;ly=e.clientY;vy=0;try{cv.setPointerCapture(e.pointerId)}catch(_){}cv.style.cursor='grabbing'};
+const move=e=>{const r=cv.getBoundingClientRect();px=(e.clientX-r.left)/r.width*2-1;py=(e.clientY-r.top)/r.height*2-1;if(!drag)return;const dx=e.clientX-lx,dy=e.clientY-ly;lx=e.clientX;ly=e.clientY;ay+=dx*.011;ax=Math.max(-.6,Math.min(.8,ax+dy*.007));vy=dx*.011};
+const up=e=>{drag=false;try{cv.releasePointerCapture(e.pointerId)}catch(_){}cv.style.cursor='grab'};
+const out=()=>{px=0;py=0};
+cv.style.cursor='grab';cv.addEventListener('pointerdown',down);cv.addEventListener('pointermove',move);cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);cv.addEventListener('pointerleave',out);
+const draw=()=>R.render(sc,cam);
+const size=()=>{const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;R.setSize(w,h,false);cam.aspect=w/h;cam.position.z=cam.aspect<.8?12.5:CZ;cam.updateProjectionMatrix();draw()};
+const ro=new ResizeObserver(size);ro.observe(host);
+const io=new IntersectionObserver(([e])=>vis=e.isIntersecting);io.observe(host);
+const loop=now=>{raf=requestAnimationFrame(loop);const dt=Math.min(.05,(now-last)/1000);last=now;if(!vis||document.hidden)return;
+if(!drag){if(spin)ay+=dt*.35;ay+=vy;vy*=.92}
+const tilt=drag||rm?0:py*.12;G.rotation.y+=(ay-G.rotation.y)*.08;G.rotation.x+=(ax+tilt-G.rotation.x)*.06;
+const cx=rm?0:px*.35,cy=rm?0:-py*.2;cam.position.x+=(cx-cam.position.x)*.05;cam.position.y+=(.45+cy-cam.position.y)*.05;cam.lookAt(0,.15,0);
+key.position.x+=(5+px*4-key.position.x)*.06;key.position.y+=(5-py*3-key.position.y)*.06;draw()};
+size();raf=requestAnimationFrame(loop);
+return{fin:f=>metal.color.set(GJC[f]||GJC.dourado),stone:setStone,rot:d=>{ay+=d*Math.PI/180;if(rm)G.rotation.y=ay},
+destroy:()=>{cancelAnimationFrame(raf);ro.disconnect();io.disconnect();['pointerdown','pointermove','pointerup','pointercancel','pointerleave'].forEach((n,i)=>cv.removeEventListener(n,[down,move,up,up,out][i]));
+sc.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material)o.material.dispose()});es.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material)o.material.dispose()});shT.dispose();envRT.dispose();pm.dispose();R.dispose();cv.remove()}}}
+
+/* cena: UTI do Notebook (reprodução em escala da interface real) */
+const UTP=[{n:'MacBook Air M1 (2020)',c:'macbook',sp:['Chip Apple M1','8 GB de memória','SSD de 256 GB','Tela Retina de 13,3"'],bat:91,ssd:98},
+{n:'Lenovo ThinkPad T14 Gen 2',c:'notebook',sp:['AMD Ryzen 5 PRO 5650U','16 GB de memória','SSD de 512 GB','Tela Full HD de 14"'],bat:90,ssd:97},
+{n:'Dell Latitude 5420',c:'notebook',sp:['Intel Core i5 de 11ª geração','16 GB de memória','SSD de 256 GB','Tela Full HD de 14"'],bat:88,ssd:96},
+{n:'MacBook Air M2 (2022)',c:'macbook',sp:['Chip Apple M2','8 GB de memória','SSD de 256 GB','Tela Liquid Retina de 13,6"'],bat:94,ssd:99},
+{n:'Acer Nitro 5 gamer',c:'notebook',sp:['Intel Core i5 de 11ª geração','Placa de vídeo RTX 3050','16 GB de memória','SSD de 512 GB'],bat:85,ssd:95},
+{n:'HP EliteBook 840 G7',c:'notebook',sp:['Intel Core i5 de 10ª geração','8 GB de memória','SSD de 256 GB','Tela Full HD de 14"'],bat:86,ssd:95},
+{n:'MacBook Pro 13" M1 (2020)',c:'macbook',sp:['Chip Apple M1','8 GB de memória','SSD de 512 GB','Touch Bar'],bat:87,ssd:97},
+{n:'Monitor Dell P2419H 24"',c:'monitor',sp:['Painel IPS Full HD','HDMI, DisplayPort e VGA','Ajuste de altura e giro']}];
+const UTK={notebook:['Tela, sem manchas ou pixels mortos','Teclado e touchpad','Wi-Fi e Bluetooth','Portas USB e HDMI','Câmera, microfone e som'],macbook:['Tela, sem manchas ou pixels mortos','Teclado e trackpad','Wi-Fi e Bluetooth','Portas USB-C','Câmera, microfone e som','Sem bloqueio de iCloud'],monitor:['Tela, sem manchas ou pixels mortos','Entradas de vídeo','Ajustes de altura e ângulo']};
+const UTLOGO='<svg class="us-logo" viewBox="160 30 702 532" aria-hidden="true"><path d="M174 37H297V308.3A27 27 0 0 0 351 308.3V37H474V308.3A150 150 0 0 1 174 308.3Z"/><path d="M351 37H750.07A70 70 0 1 0 846 130.02V458.3H723V164H661V458.3H538V164H351Z"/><path d="M816.93 37H846V66.98A70 70 0 0 0 816.93 37Z"/><circle cx="783.5" cy="98.5" r="63"/><text x="165" y="551" font-family="Montserrat,Poppins,Arial,sans-serif" font-weight="800" font-style="italic" font-size="90" textLength="692" lengthAdjust="spacingAndGlyphs">DO NOTEBOOK</text></svg>';
+const UTI_I={s:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>',wa:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/></svg>',cart:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2.2l2.3 11h10.8L20.5 8H7"/><circle cx="9.5" cy="19.5" r="1.4"/><circle cx="17" cy="19.5" r="1.4"/></svg>',shop:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M2 20h20"/></svg>',tool:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L4 17l3 3 5.3-5.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.5-2.5z"/></svg>'};
+const upl=(x,y,w)=>{const s=w/100,f=v=>+(v*s).toFixed(2);return`<path d="M${x} ${y}h${f(28)}l${f(5)}-${f(6)} ${f(5)} ${f(6)}h${f(8)}l${f(5)}-${f(22)} ${f(7)} ${f(36)} ${f(6)}-${f(24)} ${f(4)} ${f(10)}h${f(30)}" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" opacity=".92"/>`};
+const uIll=p=>{const h='#B80908',D2='#1E1A17',M='#A9A5A0',a={notebook:`<rect x="38" y="14" width="124" height="84" rx="6" fill="${D2}"/><rect x="45" y="21" width="110" height="70" rx="2" fill="${h}"/>${upl(52,58,96)}<path d="M22 100H178l-11 13H33Z" fill="${M}"/><rect x="84" y="100" width="32" height="4" rx="2" fill="#6F858C"/>`,macbook:`<rect x="40" y="16" width="120" height="82" rx="6" fill="#B9C5C9"/><rect x="44" y="20" width="112" height="74" rx="3" fill="${D2}"/><rect x="47" y="23" width="106" height="68" rx="2" fill="${h}"/>${upl(54,58,92)}<path d="M20 100H180q-2 9-13 9H33q-11 0-13-9Z" fill="#CFD8DB"/><rect x="84" y="100" width="32" height="3" rx="1.5" fill="#A9B6BA"/>`,monitor:`<rect x="24" y="12" width="152" height="90" rx="5" fill="${D2}"/><rect x="29" y="17" width="142" height="78" rx="2" fill="${h}"/>${upl(42,58,116)}<rect x="94" y="102" width="12" height="18" fill="${M}"/><path d="M66 120h68l-6 9H72Z" fill="${M}"/>`};return`<svg viewBox="0 0 200 140" aria-hidden="true">${a[p.c]}</svg>`};
+const UT={d:'d',s:0,p:0,c:'todos',n:0,init:0};
+SC.uti=(el,t,tl)=>{const u=t.uti;if(!UT.init){UT.init=1;if(el.clientWidth<640)UT.d='m'}
+tl.innerHTML=`<div class="seg" role="group" aria-label="${u.devA}"><button type="button" data-v="d" aria-pressed="${UT.d==='d'}" aria-label="${u.desk}">${ICO.desk}<span>${u.desk}</span></button><button type="button" data-v="m" aria-pressed="${UT.d==='m'}" aria-label="${u.mob}">${ICO.mob}<span>${u.mob}</span></button></div>`;
+el.innerHTML=`<div class="ut"><div class="ut-dev${UT.d==='m'?' m':''}" data-in><div class="ut-vp"><div class="us${UT.d==='m'?' m':''}" role="group" aria-label="${u.mockA}" lang="pt-BR"></div></div></div><div class="seg ut-steps" role="group" aria-label="${u.stepsA}" data-in>${u.S.map((s,i)=>`<button type="button" data-v="s${i}" aria-pressed="${UT.s===i}">${s}</button>`).join('')}</div><p class="sr" aria-live="polite"></p></div>`;
+const dv=el.querySelector('.ut-dev'),vp=el.querySelector('.ut-vp'),us=el.querySelector('.us'),lv=el.querySelector('.ut .sr');let tt=0;
+const fit=()=>{const w=vp.clientWidth,h=vp.clientHeight;if(!w||!h)return;const k=w/(UT.d==='m'?390:1180);us.style.setProperty('--k',k);us.style.setProperty('--h',Math.ceil(h/k))};
+const ro=new ResizeObserver(fit);ro.observe(vp);
+const ecg=()=>UT.d==='m'?`<svg class="us-ecg" viewBox="0 0 1200 236" aria-hidden="true"><rect class="glass" x="566" y="48" width="308" height="146" rx="4"/><path class="trace" pathLength="1" d="M4 200H118l10-9 10 9h26l9-70 13 122 11-80 8 28h32H318l8-7 8 7H560V50a8 8 0 0 1 8-8H872a8 8 0 0 1 8 8V200H1196"/><path class="deck" d="M512 200H928l-18 20H530Z"/><path class="alive" pathLength="1" d="M600 128H668l9-10 9 10h14l9-48 12 84 11-56 7 20H842"/></svg>`:`<svg class="us-ecg" viewBox="380 30 620 236" aria-hidden="true"><rect class="glass" x="566" y="48" width="308" height="146" rx="4"/><path class="trace" pathLength="1" d="M384 200H410l8-7 8 7h14l9-70 13 122 11-80 8 28h40H560V50a8 8 0 0 1 8-8H872a8 8 0 0 1 8 8V200H1000"/><path class="deck" d="M512 200H928l-18 20H530Z"/><path class="alive" pathLength="1" d="M600 128H668l9-10 9 10h14l9-48 12 84 11-56 7 20H842"/></svg>`;
+const scr=i=>{if(i===0)return`<div class="us-hero"><div class="us-hc"><p class="h">Seu próximo notebook sai daqui com laudo e garantia.</p><p>Seminovos testados peça por peça e assistência técnica para notebooks, computadores e MacBooks. Atendimento pelo WhatsApp e retirada na loja.</p><div class="us-cta"><button type="button" class="us-btn r" data-v="s1">Ver seminovos</button><span class="us-btn o">Agendar conserto</span></div></div>${ecg()}</div>`;
+if(i===1){const ls=UTP.filter(p=>UT.c==='todos'||p.c===UT.c);return`<div class="us-cat"><div class="us-sh"><p class="h">Seminovos e novos</p><span class="us-n">${ls.length} ${ls.length===1?'produto':'produtos'}</span></div><div class="us-chips" role="group" aria-label="Categorias">${[['todos','Todos'],['notebook','Notebooks'],['macbook','MacBooks'],['monitor','Monitores']].map(([c,l])=>`<button type="button" class="us-chip" data-c="${c}" aria-pressed="${UT.c===c}">${l}</button>`).join('')}</div><div class="us-grid">${ls.map(p=>`<button type="button" class="us-card" data-k="${UTP.indexOf(p)}"><span class="us-il">${uIll(p)}</span><span class="us-cond">Seminovo</span><b>${p.n}</b><span class="us-sp">${p.sp.slice(0,2).join(', ')}</span><span class="us-more">Ver laudo</span></button>`).join('')}</div></div>`}
+const p=UTP[UT.p];return`<div class="us-prod"><div class="us-pil">${uIll(p)}</div><div><button type="button" class="us-back" data-v="s1">Voltar ao catálogo</button><br><span class="us-cond">Seminovo</span><p class="h">${p.n}</p><ul class="us-specs">${p.sp.map(s=>`<li>${s}</li>`).join('')}</ul><div class="us-laudo"><b>Laudo técnico</b>${p.bat?`<div class="us-bar"><span>Saúde da bateria</span><span>${p.bat}% da capacidade original</span><i style="--v:${p.bat}%"></i></div>`:''}${p.ssd?`<div class="us-bar"><span>Saúde do SSD</span><span>${p.ssd}%</span><i style="--v:${p.ssd}%"></i></div>`:''}<ul class="us-chk">${UTK[p.c].map(r=>`<li>${r}<em>Aprovado</em></li>`).join('')}</ul></div><button type="button" class="us-btn r us-add" data-v="add">Adicionar ao carrinho</button></div></div>`};
+const shell=()=>{us.innerHTML=`<div class="us-demo">${UT.d==='m'?'Prévia: confirme preço e estoque pelo WhatsApp.':'Prévia da loja: parte dos produtos é exemplo. Confirme preço e estoque pelo WhatsApp.'}</div><div class="us-hdr"><button type="button" data-v="s0" aria-label="UTI do Notebook, início">${UTLOGO}</button><div class="us-srch">${UTI_I.s}<span>Buscar: MacBook Air, i5, monitor 24...</span></div><div class="us-nav"><button type="button" data-v="s1">Loja</button><span>Assistência</span><span>Endereços</span><span class="us-pill us-wa">${UTI_I.wa}WhatsApp</span><span class="us-pill us-cart">${UTI_I.cart}<span class="us-cl">Carrinho</span><b class="us-bdg" data-n="${UT.n}">${UT.n}</b></span></div></div><div class="us-scr"></div><div class="us-bnav"><button type="button" class="us-bn" data-v="s1">${UTI_I.shop}Loja</button><span class="us-bn">${UTI_I.tool}Assistência</span><span class="us-bn">${UTI_I.cart}Carrinho</span><span class="us-bn">${UTI_I.wa}WhatsApp</span></div><div class="us-toast" aria-hidden="true">Adicionado ao carrinho</div>`;go(UT.s,false)};
+const steps=()=>{el.querySelectorAll('.ut-steps button').forEach((b,i)=>b.setAttribute('aria-pressed',i===UT.s));const c=us.querySelector('.us-bn[data-v]');if(c){if(UT.s===1)c.setAttribute('aria-current','page');else c.removeAttribute('aria-current')}};
+const go=(i,anim,stay)=>{const prev=UT.s;UT.s=i;const sc=us.querySelector('.us-scr'),old=sc.querySelector('.us-pg'),pg=document.createElement('div');pg.className='us-pg';pg.innerHTML=scr(i);sc.appendChild(pg);
+if(old){if(anim&&!rm&&prev!==i){const d=i>prev?1:-1;old.style.pointerEvents='none';old.animate([{transform:'none',opacity:1},{transform:`translateX(${-7*d}%)`,opacity:0}],{duration:380,easing:'cubic-bezier(.4,0,.2,1)',fill:'forwards'}).onfinish=()=>old.remove();pg.animate([{transform:`translateX(${9*d}%)`,opacity:0},{transform:'none',opacity:1}],{duration:560,easing:'cubic-bezier(.16,1,.3,1)'})}else{if(stay&&!rm)pg.querySelector('.us-grid').animate([{opacity:.2,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:380,easing:'ease-out'});old.remove()}}
+requestAnimationFrame(()=>{const e=pg.querySelector('.us-ecg');e&&e.classList.add('go')});steps();
+if(stay){const c=pg.querySelector(`[data-c="${UT.c}"]`);c&&c.focus({preventScroll:true})}else if(anim)lv.textContent=u.S[i]};
+const dev=()=>{dv.classList.toggle('m',UT.d==='m');us.classList.toggle('m',UT.d==='m');shell();fit();if(!rm)us.animate([{opacity:0},{opacity:1}],{duration:480,delay:120,easing:'ease-out',fill:'backwards'})};
+el.addEventListener('click',e=>{const b=e.target.closest('[data-v],[data-c],[data-k]');if(!b)return;
+if(b.dataset.c){if(b.dataset.c!==UT.c){UT.c=b.dataset.c;go(1,false,true)}return}
+if(b.dataset.k){UT.p=+b.dataset.k;go(2,true);return}
+const v=b.dataset.v;if(/^s\d$/.test(v)){if(+v[1]!==UT.s)go(+v[1],true);return}
+if(v==='add'){UT.n++;const bd=us.querySelector('.us-bdg');bd.textContent=UT.n;bd.dataset.n=UT.n;bd.classList.remove('bump');void bd.offsetWidth;bd.classList.add('bump');const to=us.querySelector('.us-toast');to.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>to.classList.remove('on'),1800);lv.textContent=u.added}});
+tl.firstElementChild.addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b||b.dataset.v===UT.d)return;UT.d=b.dataset.v;tl.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.v===UT.d));dev()});
+shell();fit();
+return()=>{ro.disconnect();clearTimeout(tt)}};
+
+/* cena: Feira do Dia (as 7 telas reais) */
+const FDF=['1-vitrine','2-categoria','3-produto','4-sacola','5-entrega','6-pagamento','7-pedido'];let FDI=0;
+SC.fd=el=>{const t=D[L],n=t.VT.length,uid='fd'+(++pfUid);
+el.innerHTML=`<div class="fd"><div class="vt-tabs" role="tablist" aria-label="${t.vtTabsA}" data-in>${t.VT.map((v,i)=>`<button type="button" role="tab" id="${uid}-t${i}" aria-selected="${i===FDI}" tabindex="${i===FDI?0:-1}" aria-controls="${uid}-s">${v[0]}</button>`).join('')}</div><div class="vt-stage" data-in><button type="button" class="vt-nav vt-prev" aria-label="${t.vtPrevA}">←</button><div class="vt-strip" id="${uid}-s" tabindex="0" role="tabpanel">${t.VT.map((v,i)=>`<figure class="vt-ph${i===FDI?' on':''}"><div class="dev"><img src="assets/feira/${FDF[i]}.webp" width="585" height="1266" alt="${v[0]}: ${v[1]}" loading="${Math.abs(i-FDI)<3?'eager':'lazy'}" decoding="async" draggable="false"></div></figure>`).join('')}</div><button type="button" class="vt-nav vt-next" aria-label="${t.vtNextA}">→</button></div><div class="fd-cap" data-in><p class="vt-count" aria-live="polite"></p><p class="fd-step"></p></div></div>`;
+const tabs=el.querySelector('.vt-tabs'),st=el.querySelector('.vt-strip'),ph=()=>[...st.querySelectorAll('.vt-ph')],pv=el.querySelector('.vt-prev'),nx=el.querySelector('.vt-next');let raf=0;
+const set=(i,tab)=>{FDI=Math.max(0,Math.min(n-1,i));tabs.querySelectorAll('button').forEach((b,j)=>{b.setAttribute('aria-selected',j===FDI);b.tabIndex=j===FDI?0:-1;if(j===FDI&&tab)tabs.scrollTo({left:b.offsetLeft-16,behavior:rm?'auto':'smooth'})});
+ph().forEach((f,j)=>f.classList.toggle('on',j===FDI));el.querySelector('.vt-count').innerHTML=`<b>${String(FDI+1).padStart(2,'0')}</b> / ${String(n).padStart(2,'0')} · ${t.VT[FDI][0]}`;el.querySelector('.fd-step').textContent=t.VT[FDI][1];
+st.setAttribute('aria-labelledby',uid+'-t'+FDI);pv.disabled=FDI===0;nx.disabled=FDI===n-1};
+const go=(i,smooth)=>{const f=ph()[i];if(!f)return;st.scrollTo({left:f.offsetLeft-(st.clientWidth-f.offsetWidth)/2,behavior:smooth&&!rm?'smooth':'auto'});set(i,true)};
+st.addEventListener('scroll',()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{const c=st.scrollLeft+st.clientWidth/2;let b=0,d=1e9;ph().forEach((f,j)=>{const m=Math.abs(f.offsetLeft+f.offsetWidth/2-c);if(m<d){d=m;b=j}});if(b!==FDI)set(b,true)})},{passive:true});
 let down=false,sx=0,sl=0,moved=false;
 st.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;down=true;moved=false;sx=e.clientX;sl=st.scrollLeft;st.classList.add('drag');st.setPointerCapture(e.pointerId)});
 st.addEventListener('pointermove',e=>{if(!down)return;const dx=e.clientX-sx;if(Math.abs(dx)>3)moved=true;st.scrollLeft=sl-dx});
-const up=(e)=>{if(!down)return;down=false;st.classList.remove('drag');if(!moved){const f=e.target.closest&&document.elementFromPoint(e.clientX,e.clientY)?.closest('.vt-ph');const k=f?[...st.querySelectorAll('.vt-ph')].indexOf(f):-1;if(k>=0){goVt(k,true);return}}goVt(vi,true)};st.addEventListener('pointerup',up);st.addEventListener('pointercancel',up);
-st.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();goVt(vi+1,true)}if(e.key==='ArrowLeft'){e.preventDefault();goVt(vi-1,true)}});
-$('#vtTabs').addEventListener('keydown',e=>{const n=D[L].VT.length;let k=null;if(e.key==='ArrowRight')k=(vi+1)%n;if(e.key==='ArrowLeft')k=(vi-1+n)%n;if(e.key==='Home')k=0;if(e.key==='End')k=n-1;if(k===null)return;e.preventDefault();goVt(k,true);$('#vtt'+k).focus()});
-st.addEventListener('click',e=>{const f=e.target.closest('.vt-ph');if(!f)return;const k=[...st.querySelectorAll('.vt-ph')].indexOf(f);if(k!==vi)goVt(k,true)});$('#vtPrev').onclick=()=>goVt(vi-1,true);$('#vtNext').onclick=()=>goVt(vi+1,true)})();
+const up=e=>{if(!down)return;down=false;st.classList.remove('drag');if(!moved){const f=document.elementFromPoint(e.clientX,e.clientY);const k=f&&f.closest?ph().indexOf(f.closest('.vt-ph')):-1;if(k>=0){go(k,true);return}}go(FDI,true)};
+st.addEventListener('pointerup',up);st.addEventListener('pointercancel',up);
+st.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(FDI+1,true)}if(e.key==='ArrowLeft'){e.preventDefault();go(FDI-1,true)}});
+tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(b)go([...tabs.children].indexOf(b),true)});
+tabs.addEventListener('keydown',e=>{let k=null;if(e.key==='ArrowRight')k=(FDI+1)%n;if(e.key==='ArrowLeft')k=(FDI-1+n)%n;if(e.key==='Home')k=0;if(e.key==='End')k=n-1;if(k===null)return;e.preventDefault();go(k,true);tabs.children[k].focus()});
+st.addEventListener('click',e=>{const f=e.target.closest('.vt-ph');if(!f)return;const k=ph().indexOf(f);if(k!==FDI)go(k,true)});
+pv.onclick=()=>go(FDI-1,true);nx.onclick=()=>go(FDI+1,true);
+set(FDI,false);requestAnimationFrame(()=>go(FDI,false));
+return()=>cancelAnimationFrame(raf)};
+
+/* cena: Ímpeto (renders das embalagens do projeto) */
+const IMA=['frente','lado','tabela','tampa'];
+const IMP={'whey-isolado':{n:'Whey Isolado',fl:[['','Baunilha','#E9D9A6'],['f-chocolate','Chocolate','#5A3A28'],['f-cookies','Cookies','#8C6A4C']]},'pre-treino':{n:'Pré-treino',fl:[['','Limão','#B7D046'],['f-uva','Uva','#5B2D6B'],['f-frutas-vermelhas','Frutas vermelhas','#A82746']]}};
+const IM={p:'whey-isolado',a:0,f:0};
+SC.im=(el,t)=>{const m=t.im;
+el.innerHTML=`<div class="im" lang="pt-BR"><p class="im-demo">Protótipo com marca e produtos demonstrativos. Nenhum pedido ou pagamento é processado.</p><p class="im-word" aria-hidden="true">TODO DIA</p><div class="im-jar pd" style="--d:16" role="img" data-in></div><div class="im-copy" data-in><p>Força se constrói todo dia.</p><small>Rótulo claro, dose informada e nenhuma promessa milagrosa.</small></div><div class="im-ctl" data-in lang="${L==='pt'?'pt-BR':'en'}"><div class="seg" role="group" aria-label="${m.prodA}">${Object.keys(IMP).map(k=>`<button type="button" data-v="${k}" aria-pressed="${IM.p===k}" lang="pt-BR">${IMP[k].n}</button>`).join('')}</div><div class="im-row"><span>${m.flavor}</span><span class="im-fl" role="group" aria-label="${m.flavor}"></span></div><div class="im-row"><button type="button" class="im-rot" data-v="l" aria-label="${m.rotL}">${ICO.l}</button><button type="button" class="im-rot" data-v="r" aria-label="${m.rotR}">${ICO.r}</button><span class="im-a" aria-live="polite"></span></div><p class="im-h">${m.drag}</p></div></div>`;
+const jar=el.querySelector('.im-jar'),fl=el.querySelector('.im-fl'),la=el.querySelector('.im-a');
+const draw=anim=>{const P=IMP[IM.p],src=k=>`assets/impeto/${IM.p}-${k}.webp`;
+if(jar.dataset.p!==IM.p){jar.dataset.p=IM.p;jar.innerHTML=[...IMA,...P.fl.filter(f=>f[0]).map(f=>f[0])].map(k=>`<img src="${src(k)}" data-f="${k}" alt="" width="560" height="560" decoding="async" draggable="false">`).join('');
+fl.innerHTML=P.fl.map((f,i)=>`<button type="button" class="im-sw" style="--c:${f[2]}" data-s="${i}" aria-pressed="${IM.f===i}" aria-label="${f[1]}" lang="pt-BR"></button>`).join('');if(anim&&!rm)jar.animate([{opacity:0,transform:'translateY(4%) scale(.94)'},{opacity:1,transform:'none'}],{duration:620,easing:'cubic-bezier(.16,1,.3,1)'})}
+const cur=IM.f?P.fl[IM.f][0]:IMA[IM.a];jar.querySelectorAll('img').forEach(i=>i.classList.toggle('on',i.dataset.f===cur));
+fl.querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',i===IM.f));
+const lab=IM.f?P.fl[IM.f][1]:m.ang[IM.a];jar.setAttribute('aria-label',`${m.jarA}: ${P.n}, ${lab}`);la.textContent=lab};
+const rot=d=>{IM.f=0;IM.a=(IM.a+d+IMA.length)%IMA.length;draw()};
+el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+if(b.dataset.s!=null){IM.f=+b.dataset.s;IM.a=0;draw();return}
+const v=b.dataset.v;if(v==='l')rot(-1);else if(v==='r')rot(1);else if(IMP[v]&&v!==IM.p){IM.p=v;IM.a=0;IM.f=0;el.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.v===v));draw(true)}});
+let dn=false,x0=0,acc=0;
+jar.addEventListener('pointerdown',e=>{dn=true;x0=e.clientX;acc=0;jar.classList.add('drag');try{jar.setPointerCapture(e.pointerId)}catch(_){}});
+jar.addEventListener('pointermove',e=>{if(!dn)return;acc+=e.clientX-x0;x0=e.clientX;while(Math.abs(acc)>60){rot(acc>0?1:-1);acc-=Math.sign(acc)*60}});
+const end=()=>{dn=false;jar.classList.remove('drag')};jar.addEventListener('pointerup',end);jar.addEventListener('pointercancel',end);
+draw(false)};
+
+/* cena: ViaLume */
+const VLT=[['Depilação a laser','Menos pelos, mais leveza no dia a dia.'],['Manchas e clareamento','Um tom mais uniforme, respeitando a sua pele.'],['Harmonização de glúteos','Contornos valorizados, com naturalidade.']];let VLI=0;
+SC.vl=(el,t)=>{el.innerHTML=`<div class="vl" lang="pt-BR" data-in><div class="vl-hdr"><span class="vl-logo">ViaLume</span><span class="vl-nav"><span>Tratamentos</span><span>Essência</span><span>Agendamento</span><span>Contato</span></span><span class="vl-cta">Agendar atendimento</span></div><div class="vl-body"><div><p class="vl-rot">Depilação a laser · Clareamento · Harmonização de glúteos</p><p class="vl-h">Sua pele,<em>no seu tempo.</em></p><p class="vl-lede">Uma experiência de cuidado que combina tecnologia, delicadeza e atenção a você.</p><div class="vl-tr" role="group" aria-label="${t.vl.trA}">${VLT.map((x,i)=>`<button type="button" data-k="${i}" aria-pressed="${i===VLI}">${x[0]}</button>`).join('')}</div><p class="vl-ch" aria-live="polite">${VLT[VLI][1]}</p></div><div class="vl-silk pd" style="--d:-10" aria-hidden="true"></div></div></div>`;
+const sk=el.querySelector('.vl-silk'),ch=el.querySelector('.vl-ch');
+el.addEventListener('pointermove',e=>{const r=sk.getBoundingClientRect();sk.style.setProperty('--lx',(e.clientX-r.left)+'px');sk.style.setProperty('--ly',(e.clientY-r.top)+'px')},{passive:true});
+el.addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;const i=+b.dataset.k;if(i===VLI)return;VLI=i;el.querySelectorAll('.vl-tr button').forEach((x,j)=>x.setAttribute('aria-pressed',j===i));ch.textContent=VLT[i][1];if(!rm)ch.animate([{opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'none'}],{duration:450,easing:'cubic-bezier(.16,1,.3,1)'})})};
+
+/* cena: Seletto */
+const SEV=[['Casamento — noivo','Smoking, fraque ou terno'],['Casamento — padrinho ou convidado','Ternos e três peças'],['Formatura','Colação ou baile'],['Gala ou black-tie','Smoking e acessórios'],['Evento corporativo','Ternos e blazers'],['Outro evento','Conte nos detalhes']];let SEI=0;
+SC.se=el=>{el.innerHTML=`<div class="se" lang="pt-BR"><div class="se-ph"><div class="se-pw pd" style="--d:-10"><img src="${US('photo-1519085360753-af0119f7cbe7',700,900)}" alt="" loading="lazy" decoding="async"></div></div><div class="se-cp" data-in><p class="se-logo">Seletto</p><p class="se-h">Elegância para os momentos que importam.</p><p class="se-q">“Encontre o traje ideal para casamentos, formaturas e ocasiões especiais.”</p><p class="se-l" id="se${++pfUid}">Qual é o evento?</p><div class="se-ev" role="group" aria-labelledby="se${pfUid}">${SEV.map((v,i)=>`<button type="button" data-k="${i}" aria-pressed="${i===SEI}">${v[0]}</button>`).join('')}</div><p class="se-sum" aria-live="polite"></p></div></div>`;
+const sm=el.querySelector('.se-sum'),sum=()=>{sm.innerHTML=`<b>${SEV[SEI][0]}</b>: ${SEV[SEI][1]}. Depois, escolha o traje de interesse e o melhor horário; a solicitação é enviada para o WhatsApp da loja para confirmação.`};sum();
+el.addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;SEI=+b.dataset.k;el.querySelectorAll('.se-ev button').forEach((x,j)=>x.setAttribute('aria-pressed',j===SEI));sum();if(!rm)sm.animate([{opacity:0},{opacity:1}],{duration:380})})};
+
+/* cena: academia de jiu-jitsu */
+SC.ac=(el,t)=>{el.innerHTML=`<div class="ac"><div class="ac-belt" aria-hidden="true"></div><div class="ac-in" data-in><p class="ac-k" lang="pt-BR">Gracie Barra · Mestre Francelino Rosenildo</p><p class="ac-h" lang="pt-BR">Forjado<br>no tatame</p><p class="ac-p" lang="pt-BR">Jiu-Jitsu como caminho de disciplina e respeito. Aqui, cada aula começa e termina em grupo, porque o tatame é de todos.</p><button type="button" class="ac-btn" aria-expanded="false" lang="pt-BR">${ICO.wa}Aula experimental</button><p class="ac-msg" aria-live="polite"></p></div></div>`;
+const bt=el.querySelector('.ac-belt'),msg=el.querySelector('.ac-msg'),b=el.querySelector('.ac-btn');
+if(!rm){bt.style.setProperty('--b',0);requestAnimationFrame(()=>requestAnimationFrame(()=>bt.style.setProperty('--b',1)))}
+b.addEventListener('click',()=>{const on=!msg.classList.contains('on');b.setAttribute('aria-expanded',on);msg.classList.toggle('on',on);msg.innerHTML=on?`<small>${t.ac.msgL}</small><span lang="pt-BR">Olá! Gostaria de agendar uma aula experimental de Jiu-Jitsu na academia.</span>`:''})};
 render();
-(async()=>{try{const c=new AbortController();setTimeout(()=>c.abort(),4000);const r=await fetch('https://api.github.com/users/DevAlexandreDias/repos?per_page=100',{signal:c.signal});if(!r.ok)throw 0;(await r.json()).forEach(x=>{const g=G.find(y=>y[0]===x.name);if(g){g[1]=x.language||g[1];g[2]=x.pushed_at}});ghs='gLive'}catch(e){ghs='gErr'}gh()})();
 (function(){const cv=$('#c');let R;try{R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true})}catch(e){document.body.classList.add('ready');return}
 const sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(45,1,.1,100);cam.position.z=7;
 R.setPixelRatio(Math.min(devicePixelRatio,1.75));
